@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>申万三级板块多周期选股器 - 20260315</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --dim: #8b949e; --accent: #58a6ff; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.5; padding: 12px; }
+  h1 { font-size: 1.5em; margin-bottom: 4px; }
+  h2 { font-size: 1.2em; margin: 20px 0 8px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .meta { color: var(--dim); font-size: 0.85em; margin-bottom: 16px; }
+  .summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .sum-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; min-width: 80px; text-align: center; }
+  .sum-card .label { font-size: 0.8em; color: var(--dim); }
+  .sum-card .value { font-size: 1.8em; font-weight: bold; }
+  
+  .heatmap { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 16px; }
+  .hm-cell { padding: 4px 6px; border-radius: 4px; font-size: 0.65em; color: #fff; text-align: center; min-width: 48px; opacity: 0.9; cursor: default; }
+  .hm-cell:hover { opacity: 1; transform: scale(1.1); z-index: 1; }
+  .hm-name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60px; }
+  .hm-score { font-weight: bold; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.82em; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--card); color: var(--dim); position: sticky; top: 0; z-index: 2; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover { background: rgba(88,166,255,0.05); }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; }
+
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 0.75em; font-weight: bold; }
+  .tag.res { background: #ff4444; color: #fff; }
+
+  .l1-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .l1-item { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+  .l1-item.strong { border-color: #44bb44; }
+  .l1-score { padding: 2px 8px; border-radius: 4px; color: #fff; font-weight: bold; font-size: 0.85em; }
+  .l1-name { font-size: 0.85em; }
+
+  .res-item { background: var(--card); border: 1px solid #ff4444; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  .res-stock { font-size: 1em; }
+  .res-chain { color: var(--dim); font-size: 0.8em; margin: 2px 0; }
+  .res-detail { font-size: 0.8em; color: var(--accent); }
+
+  .footer { color: var(--dim); font-size: 0.75em; margin-top: 24px; text-align: center; border-top: 1px solid var(--border); padding-top: 8px; }
+  
+  @media (max-width: 600px) {
+    body { padding: 8px; }
+    h1 { font-size: 1.2em; }
+    .hm-cell { min-width: 40px; font-size: 0.55em; }
+    table { font-size: 0.72em; }
+    th, td { padding: 4px 5px; }
+  }
+</style>
+</head>
+<body>
+<h1>🦐 申万三级板块多周期选股器</h1>
+<div class="meta">日期: 20260315 | 生成: 2026-03-15 05:50 UTC</div>
+
+<div class="summary">
+  <div class="sum-card"><div class="value" style="color:#ff4444">12</div><div class="label">🔥 S级</div></div>
+  <div class="sum-card"><div class="value" style="color:#44bb44">68</div><div class="label">📈 A级</div></div>
+  <div class="sum-card"><div class="value" style="color:#bbbb44">103</div><div class="label">➡️ B级</div></div>
+  <div class="sum-card"><div class="value" style="color:#888">163</div><div class="label">📉 C级</div></div>
+  <div class="sum-card"><div class="value" style="color:var(--accent)">90</div><div class="label">📋 选股数</div></div>
+</div>
+
+<h2>一级行业强弱</h2>
+<div class="l1-grid"><div class="l1-item strong">
+      <span class="l1-name">建筑装饰</span>
+      <span class="l1-score" style="background:#44bb44">70</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">电力设备</span>
+      <span class="l1-score" style="background:#44bb44">70</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">基础化工</span>
+      <span class="l1-score" style="background:#44bb44">65</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">公用事业</span>
+      <span class="l1-score" style="background:#44bb44">65</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">煤炭</span>
+      <span class="l1-score" style="background:#44bb44">65</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">环保</span>
+      <span class="l1-score" style="background:#44bb44">60</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">农林牧渔</span>
+      <span class="l1-score" style="background:#bbbb44">50</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">钢铁</span>
+      <span class="l1-score" style="background:#bbbb44">50</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">综合</span>
+      <span class="l1-score" style="background:#bbbb44">50</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">通信</span>
+      <span class="l1-score" style="background:#bbbb44">50</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">石油石化</span>
+      <span class="l1-score" style="background:#bbbb44">50</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">有色金属</span>
+      <span class="l1-score" style="background:#bbbb44">45</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">电子</span>
+      <span class="l1-score" style="background:#bbbb44">45</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">家用电器</span>
+      <span class="l1-score" style="background:#bbbb44">45</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">建筑材料</span>
+      <span class="l1-score" style="background:#bbbb44">45</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">机械设备</span>
+      <span class="l1-score" style="background:#bbbb44">45</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">汽车</span>
+      <span class="l1-score" style="background:#bbbb44">40</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">轻工制造</span>
+      <span class="l1-score" style="background:#bbbb44">40</span>
+    </div><div class="l1-item strong">
+      <span class="l1-name">国防军工</span>
+      <span class="l1-score" style="background:#bbbb44">40</span>
+    </div><div class="l1-item">
+      <span class="l1-name">交通运输</span>
+      <span class="l1-score" style="background:#666666">35</span>
+    </div><div class="l1-item">
+      <span class="l1-name">社会服务</span>
+      <span class="l1-score" style="background:#666666">35</span>
+    </div><div class="l1-item">
+      <span class="l1-name">纺织服饰</span>
+      <span class="l1-score" style="background:#666666">30</span>
+    </div><div class="l1-item">
+      <span class="l1-name">商贸零售</span>
+      <span class="l1-score" style="background:#666666">30</span>
+    </div><div class="l1-item">
+      <span class="l1-name">银行</span>
+      <span class="l1-score" style="background:#666666">30</span>
+    </div><div class="l1-item">
+      <span class="l1-name">计算机</span>
+      <span class="l1-score" style="background:#666666">30</span>
+    </div><div class="l1-item">
+      <span class="l1-name">传媒</span>
+      <span class="l1-score" style="background:#666666">30</span>
+    </div><div class="l1-item">
+      <span class="l1-name">非银金融</span>
+      <span class="l1-score" style="background:#666666">25</span>
+    </div><div class="l1-item">
+      <span class="l1-name">食品饮料</span>
+      <span class="l1-score" style="background:#444444">15</span>
+    </div><div class="l1-item">
+      <span class="l1-name">房地产</span>
+      <span class="l1-score" style="background:#444444">10</span>
+    </div><div class="l1-item">
+      <span class="l1-name">美容护理</span>
+      <span class="l1-score" style="background:#444444">10</span>
+    </div><div class="l1-item">
+      <span class="l1-name">医药生物</span>
+      <span class="l1-score" style="background:#444444">5</span>
+    </div></div>
+
+<h2>板块全景热力图 (按评分排序)</h2>
+<div class="heatmap"><div class="hm-cell" style="background:#ff4444" title="复合肥 (基础化工) 87分 🔥S级">
+      <span class="hm-name">复合肥</span><span class="hm-score">87</span></div><div class="hm-cell" style="background:#ff4444" title="食品及饲料添加剂 (基础化工) 85分 🔥S级">
+      <span class="hm-name">食品及饲料添加剂</span><span class="hm-score">85</span></div><div class="hm-cell" style="background:#ff4444" title="氮肥 (基础化工) 85分 🔥S级">
+      <span class="hm-name">氮肥</span><span class="hm-score">85</span></div><div class="hm-cell" style="background:#ff4444" title="风电零部件 (电力设备) 85分 🔥S级">
+      <span class="hm-name">风电零部件</span><span class="hm-score">85</span></div><div class="hm-cell" style="background:#ff4444" title="通信线缆及配套 (通信) 85分 🔥S级">
+      <span class="hm-name">通信线缆及配套</span><span class="hm-score">85</span></div><div class="hm-cell" style="background:#ff4444" title="非金属材料Ⅲ (基础化工) 84分 🔥S级">
+      <span class="hm-name">非金属材料Ⅲ</span><span class="hm-score">84</span></div><div class="hm-cell" style="background:#ff4444" title="光伏发电 (公用事业) 82分 🔥S级">
+      <span class="hm-name">光伏发电</span><span class="hm-score">82</span></div><div class="hm-cell" style="background:#ff4444" title="配电设备 (电力设备) 81分 🔥S级">
+      <span class="hm-name">配电设备</span><span class="hm-score">81</span></div><div class="hm-cell" style="background:#ff4444" title="LED (电子) 80分 🔥S级">
+      <span class="hm-name">LED</span><span class="hm-score">80</span></div><div class="hm-cell" style="background:#ff4444" title="照明设备Ⅲ (家用电器) 80分 🔥S级">
+      <span class="hm-name">照明设备Ⅲ</span><span class="hm-score">80</span></div><div class="hm-cell" style="background:#ff4444" title="园林工程 (建筑装饰) 80分 🔥S级">
+      <span class="hm-name">园林工程</span><span class="hm-score">80</span></div><div class="hm-cell" style="background:#ff4444" title="激光设备 (机械设备) 80分 🔥S级">
+      <span class="hm-name">激光设备</span><span class="hm-score">80</span></div><div class="hm-cell" style="background:#44bb44" title="热力��务 (公用事业) 79分 📈A级">
+      <span class="hm-name">热力��务</span><span class="hm-score">79</span></div><div class="hm-cell" style="background:#44bb44" title="化学工程 (建筑装饰) 79分 📈A级">
+      <span class="hm-name">化学工程</span><span class="hm-score">79</span></div><div class="hm-cell" style="background:#44bb44" title="线缆部件及其他 (电力设备) 79分 📈A级">
+      <span class="hm-name">线缆部件及其他</span><span class="hm-score">79</span></div><div class="hm-cell" style="background:#44bb44" title="动力煤 (煤炭) 79分 📈A级">
+      <span class="hm-name">动力煤</span><span class="hm-score">79</span></div><div class="hm-cell" style="background:#44bb44" title="膜材料 (基础化工) 78分 📈A级">
+      <span class="hm-name">膜材料</span><span class="hm-score">78</span></div><div class="hm-cell" style="background:#44bb44" title="磷肥及磷化工 (基础化工) 78分 📈A级">
+      <span class="hm-name">磷肥及磷化工</span><span class="hm-score">78</span></div><div class="hm-cell" style="background:#44bb44" title="固废治理 (环保) 78分 📈A级">
+      <span class="hm-name">固废治理</span><span class="hm-score">78</span></div><div class="hm-cell" style="background:#44bb44" title="合成树脂 (基础化工) 77分 📈A级">
+      <span class="hm-name">合成树脂</span><span class="hm-score">77</span></div><div class="hm-cell" style="background:#44bb44" title="电能综合服务 (公用事业) 77分 📈A级">
+      <span class="hm-name">电能综合服务</span><span class="hm-score">77</span></div><div class="hm-cell" style="background:#44bb44" title="环保设备Ⅲ (环保) 77分 📈A级">
+      <span class="hm-name">环保设备Ⅲ</span><span class="hm-score">77</span></div><div class="hm-cell" style="background:#44bb44" title="煤化工 (基础化工) 76分 📈A级">
+      <span class="hm-name">煤化工</span><span class="hm-score">76</span></div><div class="hm-cell" style="background:#44bb44" title="油品石化贸易 (石油石化) 76分 📈A级">
+      <span class="hm-name">油品石化贸易</span><span class="hm-score">76</span></div><div class="hm-cell" style="background:#44bb44" title="玻纤制造 (建筑材料) 75分 📈A级">
+      <span class="hm-name">玻纤制造</span><span class="hm-score">75</span></div><div class="hm-cell" style="background:#44bb44" title="其他自动化设备 (机械设备) 75分 📈A级">
+      <span class="hm-name">其他自动化设备</span><span class="hm-score">75</span></div><div class="hm-cell" style="background:#44bb44" title="基建市政工程 (建筑装饰) 74分 📈A级">
+      <span class="hm-name">基建市政工程</span><span class="hm-score">74</span></div><div class="hm-cell" style="background:#44bb44" title="输变电设备 (电力设备) 74分 📈A级">
+      <span class="hm-name">输变电设备</span><span class="hm-score">74</span></div><div class="hm-cell" style="background:#44bb44" title="焦煤 (煤炭) 74分 📈A级">
+      <span class="hm-name">焦煤</span><span class="hm-score">74</span></div><div class="hm-cell" style="background:#44bb44" title="无机盐 (基础化工) 73分 📈A级">
+      <span class="hm-name">无机盐</span><span class="hm-score">73</span></div><div class="hm-cell" style="background:#44bb44" title="炭黑 (基础化工) 73分 📈A级">
+      <span class="hm-name">炭黑</span><span class="hm-score">73</span></div><div class="hm-cell" style="background:#44bb44" title="电子化学品Ⅲ (电子) 73分 📈A级">
+      <span class="hm-name">电子化学品Ⅲ</span><span class="hm-score">73</span></div><div class="hm-cell" style="background:#44bb44" title="国际工程 (建筑装饰) 73分 📈A级">
+      <span class="hm-name">国际工程</span><span class="hm-score">73</span></div><div class="hm-cell" style="background:#44bb44" title="焦炭Ⅲ (煤炭) 73分 📈A级">
+      <span class="hm-name">焦炭Ⅲ</span><span class="hm-score">73</span></div><div class="hm-cell" style="background:#44bb44" title="其他种植业 (农林牧渔) 72分 📈A级">
+      <span class="hm-name">其他种植业</span><span class="hm-score">72</span></div><div class="hm-cell" style="background:#44bb44" title="氯碱 (基础化工) 72分 📈A级">
+      <span class="hm-name">氯碱</span><span class="hm-score">72</span></div><div class="hm-cell" style="background:#44bb44" title="航运 (交通运输) 72分 📈A级">
+      <span class="hm-name">航运</span><span class="hm-score">72</span></div><div class="hm-cell" style="background:#44bb44" title="光伏电池组件 (电力设备) 72分 📈A级">
+      <span class="hm-name">光伏电池组件</span><span class="hm-score">72</span></div><div class="hm-cell" style="background:#44bb44" title="电网自动化设备 (电力设备) 72分 📈A级">
+      <span class="hm-name">电网自动化设备</span><span class="hm-score">72</span></div><div class="hm-cell" style="background:#44bb44" title="其他化学原料 (基础化工) 71分 📈A级">
+      <span class="hm-name">其他化学原料</span><span class="hm-score">71</span></div><div class="hm-cell" style="background:#44bb44" title="印制电路板 (电子) 71分 📈A级">
+      <span class="hm-name">印制电路板</span><span class="hm-score">71</span></div><div class="hm-cell" style="background:#44bb44" title="棉纺 (纺织服饰) 71分 📈A级">
+      <span class="hm-name">棉纺</span><span class="hm-score">71</span></div><div class="hm-cell" style="background:#44bb44" title="钢结构 (建筑装饰) 71分 📈A级">
+      <span class="hm-name">钢结构</span><span class="hm-score">71</span></div><div class="hm-cell" style="background:#44bb44" title="电工仪器仪表 (电力设备) 71分 📈A级">
+      <span class="hm-name">电工仪器仪表</span><span class="hm-score">71</span></div><div class="hm-cell" style="background:#44bb44" title="粘胶 (基础化工) 70分 📈A级">
+      <span class="hm-name">粘胶</span><span class="hm-score">70</span></div><div class="hm-cell" style="background:#44bb44" title="风力发电 (公用事业) 70分 📈A级">
+      <span class="hm-name">风力发电</span><span class="hm-score">70</span></div><div class="hm-cell" style="background:#44bb44" title="电池化学品 (电力设备) 70分 📈A级">
+      <span class="hm-name">电池化学品</span><span class="hm-score">70</span></div><div class="hm-cell" style="background:#44bb44" title="磨具磨料 (机械设备) 70分 📈A级">
+      <span class="hm-name">磨具磨料</span><span class="hm-score">70</span></div><div class="hm-cell" style="background:#44bb44" title="铝 (有色金属) 69分 📈A级">
+      <span class="hm-name">铝</span><span class="hm-score">69</span></div><div class="hm-cell" style="background:#44bb44" title="分立器件 (电子) 69分 📈A级">
+      <span class="hm-name">分立器件</span><span class="hm-score">69</span></div><div class="hm-cell" style="background:#44bb44" title="港口 (交通运输) 69分 📈A级">
+      <span class="hm-name">港口</span><span class="hm-score">69</span></div><div class="hm-cell" style="background:#44bb44" title="综合Ⅲ (综合) 69分 📈A级">
+      <span class="hm-name">综合Ⅲ</span><span class="hm-score">69</span></div><div class="hm-cell" style="background:#44bb44" title="农药 (基础化工) 68分 📈A级">
+      <span class="hm-name">农药</span><span class="hm-score">68</span></div><div class="hm-cell" style="background:#44bb44" title="综合环境治理 (环保) 68分 📈A级">
+      <span class="hm-name">综合环境治理</span><span class="hm-score">68</span></div><div class="hm-cell" style="background:#44bb44" title="其他塑料制品 (基础化工) 67分 📈A级">
+      <span class="hm-name">其他塑料制品</span><span class="hm-score">67</span></div><div class="hm-cell" style="background:#44bb44" title="油气及炼化工程 (石油石化) 67分 📈A级">
+      <span class="hm-name">油气及炼化工程</span><span class="hm-score">67</span></div><div class="hm-cell" style="background:#44bb44" title="板材 (钢铁) 65分 📈A级">
+      <span class="hm-name">板材</span><span class="hm-score">65</span></div><div class="hm-cell" style="background:#44bb44" title="光学元件 (电子) 65分 📈A级">
+      <span class="hm-name">光学元件</span><span class="hm-score">65</span></div><div class="hm-cell" style="background:#44bb44" title="金属包装 (轻工制造) 65分 📈A级">
+      <span class="hm-name">金属包装</span><span class="hm-score">65</span></div><div class="hm-cell" style="background:#44bb44" title="其他电源设备Ⅲ (电力设备) 65分 📈A级">
+      <span class="hm-name">其他电源设备Ⅲ</span><span class="hm-score">65</span></div><div class="hm-cell" style="background:#44bb44" title="水务及水治理 (环保) 65分 📈A级">
+      <span class="hm-name">水务及水治理</span><span class="hm-score">65</span></div><div class="hm-cell" style="background:#44bb44" title="被动元件 (电子) 64分 📈A级">
+      <span class="hm-name">被动元件</span><span class="hm-score">64</span></div><div class="hm-cell" style="background:#44bb44" title="娱乐用品 (轻工制造) 64分 📈A级">
+      <span class="hm-name">娱乐用品</span><span class="hm-score">64</span></div><div class="hm-cell" style="background:#44bb44" title="制冷空调设备 (机械设备) 64分 📈A级">
+      <span class="hm-name">制冷空调设备</span><span class="hm-score">64</span></div><div class="hm-cell" style="background:#44bb44" title="其他小金属 (有色金属) 63分 📈A级">
+      <span class="hm-name">其他小金属</span><span class="hm-score">63</span></div><div class="hm-cell" style="background:#44bb44" title="其他专业工程 (建筑装饰) 63分 📈A级">
+      <span class="hm-name">其他专业工程</span><span class="hm-score">63</span></div><div class="hm-cell" style="background:#44bb44" title="金属制品 (机械设备) 63分 📈A级">
+      <span class="hm-name">金属制品</span><span class="hm-score">63</span></div><div class="hm-cell" style="background:#44bb44" title="能源及重型设备 (机械设备) 63分 📈A级">
+      <span class="hm-name">能源及重型设备</span><span class="hm-score">63</span></div><div class="hm-cell" style="background:#44bb44" title="其他金属新材料 (有色金属) 62分 📈A级">
+      <span class="hm-name">其他金属新材料</span><span class="hm-score">62</span></div><div class="hm-cell" style="background:#44bb44" title="光伏辅材 (电力设备) 62分 📈A级">
+      <span class="hm-name">光伏辅材</span><span class="hm-score">62</span></div><div class="hm-cell" style="background:#44bb44" title="其他通用设备 (机械设备) 62分 📈A级">
+      <span class="hm-name">其他通用设备</span><span class="hm-score">62</span></div><div class="hm-cell" style="background:#44bb44" title="面板 (电子) 61分 📈A级">
+      <span class="hm-name">面板</span><span class="hm-score">61</span></div><div class="hm-cell" style="background:#44bb44" title="酒店 (社会服务) 61分 📈A级">
+      <span class="hm-name">酒店</span><span class="hm-score">61</span></div><div class="hm-cell" style="background:#44bb44" title="其他专用设备 (机械设备) 61分 📈A级">
+      <span class="hm-name">其他专用设备</span><span class="hm-score">61</span></div><div class="hm-cell" style="background:#44bb44" title="其他石化 (石油石化) 61分 📈A级">
+      <span class="hm-name">其他石化</span><span class="hm-score">61</span></div><div class="hm-cell" style="background:#44bb44" title="大气治理 (环保) 61分 📈A级">
+      <span class="hm-name">大气治理</span><span class="hm-score">61</span></div><div class="hm-cell" style="background:#44bb44" title="家纺 (纺织服饰) 60分 📈A级">
+      <span class="hm-name">家纺</span><span class="hm-score">60</span></div><div class="hm-cell" style="background:#44bb44" title="燃气Ⅲ (公用事业) 60分 📈A级">
+      <span class="hm-name">燃气Ⅲ</span><span class="hm-score">60</span></div><div class="hm-cell" style="background:#44bb44" title="火电设备 (电力设备) 60分 📈A级">
+      <span class="hm-name">火电设备</span><span class="hm-score">60</span></div><div class="hm-cell" style="background:#44bb44" title="通信终端及配件 (通信) 60分 📈A级">
+      <span class="hm-name">通信终端及配件</span><span class="hm-score">60</span></div><div class="hm-cell" style="background:#bbbb44" title="果蔬加工 (农林牧渔) 59分 ➡️B级">
+      <span class="hm-name">果蔬加工</span><span class="hm-score">59</span></div><div class="hm-cell" style="background:#bbbb44" title="钛��粉 (基础化工) 59分 ➡️B级">
+      <span class="hm-name">钛��粉</span><span class="hm-score">59</span></div><div class="hm-cell" style="background:#bbbb44" title="纺织化学制品 (基础化工) 59分 ➡️B级">
+      <span class="hm-name">纺织化学制品</span><span class="hm-score">59</span></div><div class="hm-cell" style="background:#bbbb44" title="其他化学制品 (基础化工) 59分 ➡️B级">
+      <span class="hm-name">其他化学制品</span><span class="hm-score">59</span></div><div class="hm-cell" style="background:#bbbb44" title="纺织服装设备 (机械设备) 59分 ➡️B级">
+      <span class="hm-name">纺织服装设备</span><span class="hm-score">59</span></div><div class="hm-cell" style="background:#bbbb44" title="通信应用增值服务 (通信) 59分 ➡️B级">
+      <span class="hm-name">通信应用增值服务</span><span class="hm-score">59</span></div><div class="hm-cell" style="background:#bbbb44" title="通信网络设备及器件 (通信) 59分 ➡️B级">
+      <span class="hm-name">通信网络设备及器件</span><span class="hm-score">59</span></div><div class="hm-cell" style="background:#bbbb44" title="其他农产品加工 (农林牧渔) 58分 ➡️B级">
+      <span class="hm-name">其他农产品加工</span><span class="hm-score">58</span></div><div class="hm-cell" style="background:#bbbb44" title="磁性材料 (有色金属) 58分 ➡️B级">
+      <span class="hm-name">磁性材料</span><span class="hm-score">58</span></div><div class="hm-cell" style="background:#bbbb44" title="大宗用纸 (轻工制造) 58分 ➡️B级">
+      <span class="hm-name">大宗用纸</span><span class="hm-score">58</span></div><div class="hm-cell" style="background:#bbbb44" title="仓储物流 (交通运输) 58分 ➡️B级">
+      <span class="hm-name">仓储物流</span><span class="hm-score">58</span></div><div class="hm-cell" style="background:#bbbb44" title="聚氨酯 (基础化工) 57分 ➡️B级">
+      <span class="hm-name">聚氨酯</span><span class="hm-score">57</span></div><div class="hm-cell" style="background:#bbbb44" title="半导体材料 (电子) 57分 ➡️B级">
+      <span class="hm-name">半导体材料</span><span class="hm-score">57</span></div><div class="hm-cell" style="background:#bbbb44" title="其他电子Ⅲ (电子) 57分 ➡️B级">
+      <span class="hm-name">其他电子Ⅲ</span><span class="hm-score">57</span></div><div class="hm-cell" style="background:#bbbb44" title="底盘与发动机系统 (汽车) 57分 ➡️B级">
+      <span class="hm-name">底盘与发动机系统</span><span class="hm-score">57</span></div><div class="hm-cell" style="background:#bbbb44" title="特种纸 (轻工制造) 57分 ➡️B级">
+      <span class="hm-name">特种纸</span><span class="hm-score">57</span></div><div class="hm-cell" style="background:#bbbb44" title="装修装饰Ⅲ (建筑装饰) 57分 ➡️B级">
+      <span class="hm-name">装修装饰Ⅲ</span><span class="hm-score">57</span></div><div class="hm-cell" style="background:#bbbb44" title="航空装备Ⅲ (国防军工) 57分 ➡️B级">
+      <span class="hm-name">航空装备Ⅲ</span><span class="hm-score">57</span></div><div class="hm-cell" style="background:#bbbb44" title="炼油化工 (石油石化) 57分 ➡️B级">
+      <span class="hm-name">炼油化工</span><span class="hm-score">57</span></div><div class="hm-cell" style="background:#bbbb44" title="种子 (农林牧渔) 56分 ➡️B级">
+      <span class="hm-name">种子</span><span class="hm-score">56</span></div><div class="hm-cell" style="background:#bbbb44" title="肉鸡养殖 (农林牧渔) 56分 ➡️B级">
+      <span class="hm-name">肉鸡养殖</span><span class="hm-score">56</span></div><div class="hm-cell" style="background:#bbbb44" title="城商行Ⅲ (银行) 56分 ➡️B级">
+      <span class="hm-name">城商行Ⅲ</span><span class="hm-score">56</span></div><div class="hm-cell" style="background:#bbbb44" title="光伏加工设备 (电力设备) 56分 ➡️B级">
+      <span class="hm-name">光伏加工设备</span><span class="hm-score">56</span></div><div class="hm-cell" style="background:#bbbb44" title="机床工具 (机械设备) 56分 ➡️B级">
+      <span class="hm-name">机床工具</span><span class="hm-score">56</span></div><div class="hm-cell" style="background:#bbbb44" title="仪器仪表 (机械设备) 56分 ➡️B级">
+      <span class="hm-name">仪器仪表</span><span class="hm-score">56</span></div><div class="hm-cell" style="background:#bbbb44" title="塑料包装 (轻工制造) 55分 ➡️B级">
+      <span class="hm-name">塑料包装</span><span class="hm-score">55</span></div><div class="hm-cell" style="background:#bbbb44" title="航海装备Ⅲ (国防军工) 55分 ➡️B级">
+      <span class="hm-name">航海装备Ⅲ</span><span class="hm-score">55</span></div><div class="hm-cell" style="background:#bbbb44" title="其他通信设备 (通信) 55分 ➡️B级">
+      <span class="hm-name">其他通信设备</span><span class="hm-score">55</span></div><div class="hm-cell" style="background:#bbbb44" title="半导体设备 (电子) 54分 ➡️B级">
+      <span class="hm-name">半导体设备</span><span class="hm-score">54</span></div><div class="hm-cell" style="background:#bbbb44" title="检测服务 (社会服务) 54分 ➡️B级">
+      <span class="hm-name">检测服务</span><span class="hm-score">54</span></div><div class="hm-cell" style="background:#bbbb44" title="工程咨询服务Ⅲ (建筑装饰) 54分 ➡️B级">
+      <span class="hm-name">工程咨询服务Ⅲ</span><span class="hm-score">54</span></div><div class="hm-cell" style="background:#bbbb44" title="工程机械整机 (机械设备) 54分 ➡️B级">
+      <span class="hm-name">工程机械整机</span><span class="hm-score">54</span></div><div class="hm-cell" style="background:#bbbb44" title="军工电子Ⅲ (国防军工) 54分 ➡️B级">
+      <span class="hm-name">军工电子Ⅲ</span><span class="hm-score">54</span></div><div class="hm-cell" style="background:#bbbb44" title="集成电路封测 (电子) 53分 ➡️B级">
+      <span class="hm-name">集成电路封测</span><span class="hm-score">53</span></div><div class="hm-cell" style="background:#bbbb44" title="公路货运 (交通运输) 53分 ➡️B级">
+      <span class="hm-name">公路货运</span><span class="hm-score">53</span></div><div class="hm-cell" style="background:#bbbb44" title="非运动服装 (纺织服饰) 52分 ➡️B级">
+      <span class="hm-name">非运动服装</span><span class="hm-score">52</span></div><div class="hm-cell" style="background:#bbbb44" title="其他家居用品 (轻工制造) 52分 ➡️B级">
+      <span class="hm-name">其他家居用品</span><span class="hm-score">52</span></div><div class="hm-cell" style="background:#bbbb44" title="蓄电池及其他电池 (电力设备) 52分 ➡️B级">
+      <span class="hm-name">蓄电池及其他电池</span><span class="hm-score">52</span></div><div class="hm-cell" style="background:#bbbb44" title="工程机械器件 (机械设备) 52分 ➡️B级">
+      <span class="hm-name">工程机械器件</span><span class="hm-score">52</span></div><div class="hm-cell" style="background:#bbbb44" title="IT服务Ⅲ (计算机) 52分 ➡️B级">
+      <span class="hm-name">IT服务Ⅲ</span><span class="hm-score">52</span></div><div class="hm-cell" style="background:#bbbb44" title="动物保健Ⅲ (农林牧渔) 51分 ➡️B级">
+      <span class="hm-name">动物保健Ⅲ</span><span class="hm-score">51</span></div><div class="hm-cell" style="background:#bbbb44" title="涤纶 (基础化工) 51分 ➡️B级">
+      <span class="hm-name">涤纶</span><span class="hm-score">51</span></div><div class="hm-cell" style="background:#bbbb44" title="改性塑料 (基础化工) 51分 ➡️B级">
+      <span class="hm-name">改性塑料</span><span class="hm-score">51</span></div><div class="hm-cell" style="background:#bbbb44" title="其他纺织 (纺织服饰) 51分 ➡️B级">
+      <span class="hm-name">其他纺织</span><span class="hm-score">51</span></div><div class="hm-cell" style="background:#bbbb44" title="火力发电 (公用事业) 51分 ➡️B级">
+      <span class="hm-name">火力发电</span><span class="hm-score">51</span></div><div class="hm-cell" style="background:#bbbb44" title="跨境物流 (交通运输) 51分 ➡️B级">
+      <span class="hm-name">跨境物流</span><span class="hm-score">51</span></div><div class="hm-cell" style="background:#bbbb44" title="机器人 (机械设备) 51分 ➡️B级">
+      <span class="hm-name">机器人</span><span class="hm-score">51</span></div><div class="hm-cell" style="background:#bbbb44" title="氟化工 (基础化工) 50分 ➡️B级">
+      <span class="hm-name">氟化工</span><span class="hm-score">50</span></div><div class="hm-cell" style="background:#bbbb44" title="有机硅 (基础化工) 50分 ➡️B级">
+      <span class="hm-name">有机硅</span><span class="hm-score">50</span></div><div class="hm-cell" style="background:#bbbb44" title="铅锌 (有色金属) 50分 ➡️B级">
+      <span class="hm-name">铅锌</span><span class="hm-score">50</span></div><div class="hm-cell" style="background:#bbbb44" title="定制家居 (轻工制造) 50分 ➡️B级">
+      <span class="hm-name">定制家居</span><span class="hm-score">50</span></div><div class="hm-cell" style="background:#bbbb44" title="医疗耗材 (医药生物) 50分 ➡️B级">
+      <span class="hm-name">医疗耗材</span><span class="hm-score">50</span></div><div class="hm-cell" style="background:#bbbb44" title="公交 (交通运输) 50分 ➡️B级">
+      <span class="hm-name">公交</span><span class="hm-score">50</span></div><div class="hm-cell" style="background:#bbbb44" title="油田服务 (石油石化) 50分 ➡️B级">
+      <span class="hm-name">油田服务</span><span class="hm-score">50</span></div><div class="hm-cell" style="background:#bbbb44" title="化妆品制造及其他 (美容护理) 50分 ➡️B级">
+      <span class="hm-name">化妆品制造及其他</span><span class="hm-score">50</span></div><div class="hm-cell" style="background:#bbbb44" title="民爆制品 (基础化工) 49分 ➡️B级">
+      <span class="hm-name">民爆制品</span><span class="hm-score">49</span></div><div class="hm-cell" style="background:#bbbb44" title="黄金 (有色金属) 49分 ➡️B级">
+      <span class="hm-name">黄金</span><span class="hm-score">49</span></div><div class="hm-cell" style="background:#bbbb44" title="数字芯片设计 (电子) 49分 ➡️B级">
+      <span class="hm-name">数字芯片设计</span><span class="hm-score">49</span></div><div class="hm-cell" style="background:#bbbb44" title="车身附件及饰件 (汽车) 49分 ➡️B级">
+      <span class="hm-name">车身附件及饰件</span><span class="hm-score">49</span></div><div class="hm-cell" style="background:#bbbb44" title="其他汽车零部件 (汽车) 49分 ➡️B级">
+      <span class="hm-name">其他汽车零部件</span><span class="hm-score">49</span></div><div class="hm-cell" style="background:#bbbb44" title="印染 (纺织服饰) 49分 ➡️B级">
+      <span class="hm-name">印染</span><span class="hm-score">49</span></div><div class="hm-cell" style="background:#bbbb44" title="纸包装 (轻工制造) 49分 ➡️B级">
+      <span class="hm-name">纸包装</span><span class="hm-score">49</span></div><div class="hm-cell" style="background:#bbbb44" title="轮胎轮毂 (汽车) 48分 ➡️B级">
+      <span class="hm-name">轮胎轮毂</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="汽车电子电气系统 (汽车) 48分 ➡️B级">
+      <span class="hm-name">汽车电子电气系统</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="汽车综合服务 (汽车) 48分 ➡️B级">
+      <span class="hm-name">汽车综合服务</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="快递 (交通运输) 48分 ➡️B级">
+      <span class="hm-name">快递</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="资产管理 (非银金融) 48分 ➡️B级">
+      <span class="hm-name">资产管理</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="玻璃制造 (建筑材料) 48分 ➡️B级">
+      <span class="hm-name">玻璃制造</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="印刷包装机械 (机械设备) 48分 ➡️B级">
+      <span class="hm-name">印刷包装机械</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="航天装备Ⅲ (国防军工) 48分 ➡️B级">
+      <span class="hm-name">航天装备Ⅲ</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="生活用纸 (美容护理) 48分 ➡️B级">
+      <span class="hm-name">生活用纸</span><span class="hm-score">48</span></div><div class="hm-cell" style="background:#bbbb44" title="家电零部件Ⅲ (家用电器) 47分 ➡️B级">
+      <span class="hm-name">家电零部件Ⅲ</span><span class="hm-score">47</span></div><div class="hm-cell" style="background:#bbbb44" title="地面兵装Ⅲ (国防军工) 47分 ➡️B级">
+      <span class="hm-name">地面兵装Ⅲ</span><span class="hm-score">47</span></div><div class="hm-cell" style="background:#bbbb44" title="卫浴制品 (轻工制造) 46分 ➡️B级">
+      <span class="hm-name">卫浴制品</span><span class="hm-score">46</span></div><div class="hm-cell" style="background:#bbbb44" title="培训教育 (社会服务) 46分 ➡️B级">
+      <span class="hm-name">培训教育</span><span class="hm-score">46</span></div><div class="hm-cell" style="background:#bbbb44" title="电机Ⅲ (电力设备) 46分 ➡️B级">
+      <span class="hm-name">电机Ⅲ</span><span class="hm-score">46</span></div><div class="hm-cell" style="background:#bbbb44" title="通信工程及服务 (通信) 46分 ➡️B级">
+      <span class="hm-name">通信工程及服务</span><span class="hm-score">46</span></div><div class="hm-cell" style="background:#bbbb44" title="预加工食品 (食品饮料) 45分 ➡️B级">
+      <span class="hm-name">预加工食品</span><span class="hm-score">45</span></div><div class="hm-cell" style="background:#bbbb44" title="啤酒 (食品饮料) 45分 ➡️B级">
+      <span class="hm-name">啤酒</span><span class="hm-score">45</span></div><div class="hm-cell" style="background:#bbbb44" title="成品家居 (轻工制造) 45分 ➡️B级">
+      <span class="hm-name">成品家居</span><span class="hm-score">45</span></div><div class="hm-cell" style="background:#bbbb44" title="专业连锁Ⅲ (商贸零售) 45分 ➡️B级">
+      <span class="hm-name">专业连锁Ⅲ</span><span class="hm-score">45</span></div><div class="hm-cell" style="background:#bbbb44" title="管材 (建筑材料) 45分 ➡️B级">
+      <span class="hm-name">管材</span><span class="hm-score">45</span></div><div class="hm-cell" style="background:#bbbb44" title="其他建材 (建筑材料) 45分 ➡️B级">
+      <span class="hm-name">其他建材</span><span class="hm-score">45</span></div><div class="hm-cell" style="background:#bbbb44" title="铜 (有色金属) 44分 ➡️B级">
+      <span class="hm-name">铜</span><span class="hm-score">44</span></div><div class="hm-cell" style="background:#bbbb44" title="瓷砖地板 (轻工制造) 44分 ➡️B级">
+      <span class="hm-name">瓷砖地板</span><span class="hm-score">44</span></div><div class="hm-cell" style="background:#bbbb44" title="医药流通 (医药生物) 44分 ➡️B级">
+      <span class="hm-name">医药流通</span><span class="hm-score">44</span></div><div class="hm-cell" style="background:#bbbb44" title="锂电池 (电力设备) 44分 ➡️B级">
+      <span class="hm-name">锂电池</span><span class="hm-score">44</span></div><div class="hm-cell" style="background:#bbbb44" title="模拟芯片设计 (电子) 43分 ➡️B级">
+      <span class="hm-name">模拟芯片设计</span><span class="hm-score">43</span></div><div class="hm-cell" style="background:#bbbb44" title="商用载货车 (汽车) 43分 ➡️B级">
+      <span class="hm-name">商用载货车</span><span class="hm-score">43</span></div><div class="hm-cell" style="background:#bbbb44" title="鞋帽及其他 (纺织服饰) 43分 ➡️B级">
+      <span class="hm-name">鞋帽及其他</span><span class="hm-score">43</span></div><div class="hm-cell" style="background:#bbbb44" title="水泥制造 (建筑材料) 43分 ➡️B级">
+      <span class="hm-name">水泥制造</span><span class="hm-score">43</span></div><div class="hm-cell" style="background:#bbbb44" title="工控设备 (机械设备) 43分 ➡️B级">
+      <span class="hm-name">工控设备</span><span class="hm-score">43</span></div><div class="hm-cell" style="background:#bbbb44" title="商用载客车 (汽车) 42分 ➡️B级">
+      <span class="hm-name">商用载客车</span><span class="hm-score">42</span></div><div class="hm-cell" style="background:#bbbb44" title="中间产品及消费品供应链服务 (交通运输) 42分 ➡️B级">
+      <span class="hm-name">中间产品及消费品供应链服务</span><span class="hm-score">42</span></div><div class="hm-cell" style="background:#bbbb44" title="航空运输 (交通运输) 42分 ➡️B级">
+      <span class="hm-name">航空运输</span><span class="hm-score">42</span></div><div class="hm-cell" style="background:#bbbb44" title="贸易Ⅲ (商贸零售) 42分 ➡️B级">
+      <span class="hm-name">贸易Ⅲ</span><span class="hm-score">42</span></div><div class="hm-cell" style="background:#bbbb44" title="大众出版 (传媒) 42分 ➡️B级">
+      <span class="hm-name">大众出版</span><span class="hm-score">42</span></div><div class="hm-cell" style="background:#bbbb44" title="调味发酵品Ⅲ (食品饮料) 41分 ➡️B级">
+      <span class="hm-name">调味发酵品Ⅲ</span><span class="hm-score">41</span></div><div class="hm-cell" style="background:#bbbb44" title="医院 (医药生物) 41分 ➡️B级">
+      <span class="hm-name">医院</span><span class="hm-score">41</span></div><div class="hm-cell" style="background:#bbbb44" title="房屋建设Ⅲ (建筑装饰) 41分 ➡️B级">
+      <span class="hm-name">房屋建设Ⅲ</span><span class="hm-score">41</span></div><div class="hm-cell" style="background:#bbbb44" title="原料药 (医药生物) 40分 ➡️B级">
+      <span class="hm-name">原料药</span><span class="hm-score">40</span></div><div class="hm-cell" style="background:#bbbb44" title="水力发电 (公用事业) 40分 ➡️B级">
+      <span class="hm-name">水力发电</span><span class="hm-score">40</span></div><div class="hm-cell" style="background:#bbbb44" title="铁路运输 (交通运输) 40分 ➡️B级">
+      <span class="hm-name">铁路运输</span><span class="hm-score">40</span></div><div class="hm-cell" style="background:#666666" title="生猪养殖 (农林牧渔) 39分 📉C级">
+      <span class="hm-name">生猪养殖</span><span class="hm-score">39</span></div><div class="hm-cell" style="background:#666666" title="空调 (家用电器) 39分 📉C级">
+      <span class="hm-name">空调</span><span class="hm-score">39</span></div><div class="hm-cell" style="background:#666666" title="肉制品 (食品饮料) 39分 📉C级">
+      <span class="hm-name">肉制品</span><span class="hm-score">39</span></div><div class="hm-cell" style="background:#666666" title="线下药店 (医药生物) 39分 📉C级">
+      <span class="hm-name">线下药店</span><span class="hm-score">39</span></div><div class="hm-cell" style="background:#666666" title="保险Ⅲ (非银金融) 39分 📉C级">
+      <span class="hm-name">保险Ⅲ</span><span class="hm-score">39</span></div><div class="hm-cell" style="background:#666666" title="多业态零售 (商贸零售) 38分 📉C级">
+      <span class="hm-name">多业态零售</span><span class="hm-score">38</span></div><div class="hm-cell" style="background:#666666" title="旅游综合 (社会服务) 38分 📉C级">
+      <span class="hm-name">旅游综合</span><span class="hm-score">38</span></div><div class="hm-cell" style="background:#666666" title="营销代理 (传媒) 38分 📉C级">
+      <span class="hm-name">营销代理</span><span class="hm-score">38</span></div><div class="hm-cell" style="background:#666666" title="水泥制品 (建筑材料) 37分 📉C级">
+      <span class="hm-name">水泥制品</span><span class="hm-score">37</span></div><div class="hm-cell" style="background:#666666" title="耐火材料 (建筑材料) 37分 📉C级">
+      <span class="hm-name">耐火材料</span><span class="hm-score">37</span></div><div class="hm-cell" style="background:#666666" title="轨交设备Ⅲ (机械设备) 37分 📉C级">
+      <span class="hm-name">轨交设备Ⅲ</span><span class="hm-score">37</span></div><div class="hm-cell" style="background:#666666" title="影视动漫制作 (传媒) 37分 📉C级">
+      <span class="hm-name">影视动漫制作</span><span class="hm-score">37</span></div><div class="hm-cell" style="background:#666666" title="电视广播Ⅲ (传媒) 37分 📉C级">
+      <span class="hm-name">电视广播Ⅲ</span><span class="hm-score">37</span></div><div class="hm-cell" style="background:#666666" title="涂料油墨 (基础化工) 36分 📉C级">
+      <span class="hm-name">涂料油墨</span><span class="hm-score">36</span></div><div class="hm-cell" style="background:#666666" title="原材料供应链服务 (交通运输) 36分 📉C级">
+      <span class="hm-name">原材料供应链服务</span><span class="hm-score">36</span></div><div class="hm-cell" style="background:#666666" title="游戏Ⅲ (传媒) 36分 📉C级">
+      <span class="hm-name">游戏Ⅲ</span><span class="hm-score">36</span></div><div class="hm-cell" style="background:#666666" title="水产养殖 (农林牧渔) 35分 📉C级">
+      <span class="hm-name">水产养殖</span><span class="hm-score">35</span></div><div class="hm-cell" style="background:#666666" title="教育出版 (传媒) 35分 📉C级">
+      <span class="hm-name">教育出版</span><span class="hm-score">35</span></div><div class="hm-cell" style="background:#666666" title="畜禽饲料 (农林牧渔) 34分 📉C级">
+      <span class="hm-name">畜禽饲料</span><span class="hm-score">34</span></div><div class="hm-cell" style="background:#666666" title="烘焙食品 (食品饮料) 34分 📉C级">
+      <span class="hm-name">烘焙食品</span><span class="hm-score">34</span></div><div class="hm-cell" style="background:#666666" title="辅料 (纺织服饰) 34分 📉C级">
+      <span class="hm-name">辅料</span><span class="hm-score">34</span></div><div class="hm-cell" style="background:#666666" title="钟表珠宝 (纺织服饰) 34分 📉C级">
+      <span class="hm-name">钟表珠宝</span><span class="hm-score">34</span></div><div class="hm-cell" style="background:#666666" title="横向通用软件 (计算机) 34分 📉C级">
+      <span class="hm-name">横向通用软件</span><span class="hm-score">34</span></div><div class="hm-cell" style="background:#666666" title="门户网站 (传媒) 34分 📉C级">
+      <span class="hm-name">门户网站</span><span class="hm-score">34</span></div><div class="hm-cell" style="background:#666666" title="其他橡胶制品 (基础化工) 33分 📉C级">
+      <span class="hm-name">其他橡胶制品</span><span class="hm-score">33</span></div><div class="hm-cell" style="background:#666666" title="摩托车 (汽车) 33分 📉C级">
+      <span class="hm-name">摩托车</span><span class="hm-score">33</span></div><div class="hm-cell" style="background:#666666" title="零食 (食品饮料) 33分 📉C级">
+      <span class="hm-name">零食</span><span class="hm-score">33</span></div><div class="hm-cell" style="background:#666666" title="商业地产 (房地产) 33分 📉C级">
+      <span class="hm-name">商业地产</span><span class="hm-score">33</span></div><div class="hm-cell" style="background:#666666" title="农商行Ⅲ (银行) 33分 📉C级">
+      <span class="hm-name">农商行Ⅲ</span><span class="hm-score">33</span></div><div class="hm-cell" style="background:#666666" title="其他计算机设备 (计算机) 33分 📉C级">
+      <span class="hm-name">其他计算机设备</span><span class="hm-score">33</span></div><div class="hm-cell" style="background:#666666" title="粮油加工 (农林牧渔) 32分 📉C级">
+      <span class="hm-name">粮油加工</span><span class="hm-score">32</span></div><div class="hm-cell" style="background:#666666" title="体外诊断 (医药生物) 32分 📉C级">
+      <span class="hm-name">体外诊断</span><span class="hm-score">32</span></div><div class="hm-cell" style="background:#666666" title="股份制银行Ⅲ (银行) 32分 📉C级">
+      <span class="hm-name">股份制银行Ⅲ</span><span class="hm-score">32</span></div><div class="hm-cell" style="background:#666666" title="安防设备 (计算机) 31分 📉C级">
+      <span class="hm-name">安防设备</span><span class="hm-score">31</span></div><div class="hm-cell" style="background:#666666" title="厨房小家电 (家用电器) 30分 📉C级">
+      <span class="hm-name">厨房小家电</span><span class="hm-score">30</span></div><div class="hm-cell" style="background:#666666" title="厨房电器 (家用电器) 29分 📉C级">
+      <span class="hm-name">厨房电器</span><span class="hm-score">29</span></div><div class="hm-cell" style="background:#666666" title="高速公路 (交通运输) 29分 📉C级">
+      <span class="hm-name">高速公路</span><span class="hm-score">29</span></div><div class="hm-cell" style="background:#666666" title="楼宇设备 (机械设备) 29分 📉C级">
+      <span class="hm-name">楼宇设备</span><span class="hm-score">29</span></div><div class="hm-cell" style="background:#666666" title="会展服务 (社会服务) 28分 📉C级">
+      <span class="hm-name">会展服务</span><span class="hm-score">28</span></div><div class="hm-cell" style="background:#666666" title="百货 (商贸零售) 27分 📉C级">
+      <span class="hm-name">百货</span><span class="hm-score">27</span></div><div class="hm-cell" style="background:#666666" title="国有大型银行Ⅲ (银行) 26分 📉C级">
+      <span class="hm-name">国有大型银行Ⅲ</span><span class="hm-score">26</span></div><div class="hm-cell" style="background:#666666" title="印刷 (轻工制造) 25分 📉C级">
+      <span class="hm-name">印刷</span><span class="hm-score">25</span></div><div class="hm-cell" style="background:#666666" title="消费电子零部件及组装 (电子) 24分 📉C级">
+      <span class="hm-name">消费电子零部件及组装</span><span class="hm-score">24</span></div><div class="hm-cell" style="background:#666666" title="锂电专用设备 (电力设备) 24分 📉C级">
+      <span class="hm-name">锂电专用设备</span><span class="hm-score">24</span></div><div class="hm-cell" style="background:#666666" title="汽车经销商 (汽车) 20分 📉C级">
+      <span class="hm-name">汽车经销商</span><span class="hm-score">20</span></div><div class="hm-cell" style="background:#444444" title="其他运输设备 (汽车) 18分 📉C级">
+      <span class="hm-name">其他运输设备</span><span class="hm-score">18</span></div><div class="hm-cell" style="background:#444444" title="其他黑色家电 (家用电器) 18分 📉C级">
+      <span class="hm-name">其他黑色家电</span><span class="hm-score">18</span></div><div class="hm-cell" style="background:#444444" title="血液制品 (医药生物) 18分 📉C级">
+      <span class="hm-name">血液制品</span><span class="hm-score">18</span></div><div class="hm-cell" style="background:#444444" title="自然景区 (社会服务) 18分 📉C级">
+      <span class="hm-name">自然景区</span><span class="hm-score">18</span></div><div class="hm-cell" style="background:#444444" title="乳品 (食品饮料) 17分 📉C级">
+      <span class="hm-name">乳品</span><span class="hm-score">17</span></div><div class="hm-cell" style="background:#444444" title="医疗研发外包 (医药生物) 17分 📉C级">
+      <span class="hm-name">医疗研发外包</span><span class="hm-score">17</span></div><div class="hm-cell" style="background:#444444" title="物业管理 (房地产) 17分 📉C级">
+      <span class="hm-name">物业管理</span><span class="hm-score">17</span></div><div class="hm-cell" style="background:#444444" title="疫苗 (医药生物) 16分 📉C级">
+      <span class="hm-name">疫苗</span><span class="hm-score">16</span></div><div class="hm-cell" style="background:#444444" title="品牌化妆品 (美容护理) 16分 📉C级">
+      <span class="hm-name">品牌化妆品</span><span class="hm-score">16</span></div><div class="hm-cell" style="background:#444444" title="垂直应用软件 (计算机) 15分 📉C级">
+      <span class="hm-name">垂直应用软件</span><span class="hm-score">15</span></div><div class="hm-cell" style="background:#444444" title="中药Ⅲ (医药生物) 14分 📉C级">
+      <span class="hm-name">中药Ⅲ</span><span class="hm-score">14</span></div><div class="hm-cell" style="background:#444444" title="其他生物制品 (医药生物) 14分 📉C级">
+      <span class="hm-name">其他生物制品</span><span class="hm-score">14</span></div><div class="hm-cell" style="background:#444444" title="金融控股 (非银金融) 14分 📉C级">
+      <span class="hm-name">金融控股</span><span class="hm-score">14</span></div><div class="hm-cell" style="background:#444444" title="住宅开发 (房地产) 13分 📉C级">
+      <span class="hm-name">住宅开发</span><span class="hm-score">13</span></div><div class="hm-cell" style="background:#444444" title="产业地产 (房地产) 13分 📉C级">
+      <span class="hm-name">产业地产</span><span class="hm-score">13</span></div><div class="hm-cell" style="background:#444444" title="人工景区 (社会服务) 13分 📉C级">
+      <span class="hm-name">人工景区</span><span class="hm-score">13</span></div><div class="hm-cell" style="background:#444444" title="综合乘用车 (汽车) 12分 📉C级">
+      <span class="hm-name">综合乘用车</span><span class="hm-score">12</span></div><div class="hm-cell" style="background:#444444" title="软饮料 (食品饮料) 12分 📉C级">
+      <span class="hm-name">软饮料</span><span class="hm-score">12</span></div><div class="hm-cell" style="background:#444444" title="品牌消费电子 (电子) 11分 📉C级">
+      <span class="hm-name">品牌消费电子</span><span class="hm-score">11</span></div><div class="hm-cell" style="background:#444444" title="白酒Ⅲ (食品饮料) 11分 📉C级">
+      <span class="hm-name">白酒Ⅲ</span><span class="hm-score">11</span></div><div class="hm-cell" style="background:#444444" title="商业物业经营 (商贸零售) 11分 📉C级">
+      <span class="hm-name">商业物业经营</span><span class="hm-score">11</span></div><div class="hm-cell" style="background:#444444" title="医疗设备 (医药生物) 9分 📉C级">
+      <span class="hm-name">医疗设备</span><span class="hm-score">9</span></div><div class="hm-cell" style="background:#444444" title="冰洗 (家用电器) 8分 📉C级">
+      <span class="hm-name">冰洗</span><span class="hm-score">8</span></div><div class="hm-cell" style="background:#444444" title="跨境电商 (商贸零售) 8分 📉C级">
+      <span class="hm-name">跨境电商</span><span class="hm-score">8</span></div><div class="hm-cell" style="background:#444444" title="超市 (商贸零售) 7分 📉C级">
+      <span class="hm-name">超市</span><span class="hm-score">7</span></div><div class="hm-cell" style="background:#444444" title="证券Ⅲ (非银金融) 7分 📉C级">
+      <span class="hm-name">证券Ⅲ</span><span class="hm-score">7</span></div><div class="hm-cell" style="background:#444444" title="电商服务 (商贸零售) 6分 📉C级">
+      <span class="hm-name">电商服务</span><span class="hm-score">6</span></div><div class="hm-cell" style="background:#444444" title="其他酒类 (食品饮料) 5分 📉C级">
+      <span class="hm-name">其他酒类</span><span class="hm-score">5</span></div><div class="hm-cell" style="background:#444444" title="保健品 (食品饮料) 2分 📉C级">
+      <span class="hm-name">保健品</span><span class="hm-score">2</span></div><div class="hm-cell" style="background:#444444" title="化学制剂 (医药生物) 1分 📉C级">
+      <span class="hm-name">化学制剂</span><span class="hm-score">1</span></div><div class="hm-cell" style="background:#444444" title="粮食种植 (农林牧渔) 0分 📉C级">
+      <span class="hm-name">粮食种植</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="食用菌 (农林牧渔) 0分 📉C级">
+      <span class="hm-name">食用菌</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="海洋捕捞 (农林牧渔) 0分 📉C级">
+      <span class="hm-name">海洋捕捞</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="林业Ⅲ (农林牧渔) 0分 📉C级">
+      <span class="hm-name">林业Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="水产饲料 (农林牧渔) 0分 📉C级">
+      <span class="hm-name">水产饲料</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="宠物食品 (农林牧渔) 0分 📉C级">
+      <span class="hm-name">宠物食品</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他养殖 (农林牧渔) 0分 📉C级">
+      <span class="hm-name">其他养殖</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="农业综合Ⅲ (农林牧渔) 0分 📉C级">
+      <span class="hm-name">农业综合Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="纯碱 (基础化工) 0分 📉C级">
+      <span class="hm-name">纯碱</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="胶黏剂及胶带 (基础化工) 0分 📉C级">
+      <span class="hm-name">胶黏剂及胶带</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他化学纤维 (基础化工) 0分 📉C级">
+      <span class="hm-name">其他化学纤维</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="氨纶 (基础化工) 0分 📉C级">
+      <span class="hm-name">氨纶</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="锦纶 (基础化工) 0分 📉C级">
+      <span class="hm-name">锦纶</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="橡胶助剂 (基础化工) 0分 📉C级">
+      <span class="hm-name">橡胶助剂</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="钾肥 (基础化工) 0分 📉C级">
+      <span class="hm-name">钾肥</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="铁矿石 (钢铁) 0分 📉C级">
+      <span class="hm-name">铁矿石</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="冶钢辅料 (钢铁) 0分 📉C级">
+      <span class="hm-name">冶钢辅料</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="长材 (钢铁) 0分 📉C级">
+      <span class="hm-name">长材</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="钢铁管材 (钢铁) 0分 📉C级">
+      <span class="hm-name">钢铁管材</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="特钢Ⅲ (钢铁) 0分 📉C级">
+      <span class="hm-name">特钢Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="白银 (有色金属) 0分 📉C级">
+      <span class="hm-name">白银</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="稀土 (有色金属) 0分 📉C级">
+      <span class="hm-name">稀土</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="钨 (有色金属) 0分 📉C级">
+      <span class="hm-name">钨</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="钼 (有色金属) 0分 📉C级">
+      <span class="hm-name">钼</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="钴 (有色金属) 0分 📉C级">
+      <span class="hm-name">钴</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="镍 (有色金属) 0分 📉C级">
+      <span class="hm-name">镍</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="锂 (有色金属) 0分 📉C级">
+      <span class="hm-name">锂</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="集成电路制造 (电子) 0分 📉C级">
+      <span class="hm-name">集成电路制造</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="电动乘用车 (汽车) 0分 📉C级">
+      <span class="hm-name">电动乘用车</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="彩电 (家用电器) 0分 📉C级">
+      <span class="hm-name">彩电</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="清洁小家电 (家用电器) 0分 📉C级">
+      <span class="hm-name">清洁小家电</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="个护小家电 (家用电器) 0分 📉C级">
+      <span class="hm-name">个护小家电</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="卫浴电器 (家用电器) 0分 📉C级">
+      <span class="hm-name">卫浴电器</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他家电Ⅲ (家用电器) 0分 📉C级">
+      <span class="hm-name">其他家电Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他食品 (食品饮料) 0分 📉C级">
+      <span class="hm-name">其他食品</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="熟食 (食品饮料) 0分 📉C级">
+      <span class="hm-name">熟食</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="纺织鞋类制造 (纺织服饰) 0分 📉C级">
+      <span class="hm-name">纺织鞋类制造</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="运动服装 (纺织服饰) 0分 📉C级">
+      <span class="hm-name">运动服装</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="多品类奢侈品 (纺织服饰) 0分 📉C级">
+      <span class="hm-name">多品类奢侈品</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他饰品 (纺织服饰) 0分 📉C级">
+      <span class="hm-name">其他饰品</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="综合包装 (轻工制造) 0分 📉C级">
+      <span class="hm-name">综合包装</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="文化用品 (轻工制造) 0分 📉C级">
+      <span class="hm-name">文化用品</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="互联网药店 (医药生物) 0分 📉C级">
+      <span class="hm-name">互联网药店</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="诊断服务 (医药生物) 0分 📉C级">
+      <span class="hm-name">诊断服务</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他医疗服务 (医药生物) 0分 📉C级">
+      <span class="hm-name">其他医疗服务</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="核力发电 (公用事业) 0分 📉C级">
+      <span class="hm-name">核力发电</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他能源发电 (公用事业) 0分 📉C级">
+      <span class="hm-name">其他能源发电</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="机场 (交通运输) 0分 📉C级">
+      <span class="hm-name">机场</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="房产租赁经纪 (房地产) 0分 📉C级">
+      <span class="hm-name">房产租赁经纪</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="房地产综合服务 (房地产) 0分 📉C级">
+      <span class="hm-name">房地产综合服务</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="综合电商 (商贸零售) 0分 📉C级">
+      <span class="hm-name">综合电商</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="旅游零售Ⅲ (商贸零售) 0分 📉C级">
+      <span class="hm-name">旅游零售Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="体育Ⅲ (社会服务) 0分 📉C级">
+      <span class="hm-name">体育Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="本地生活服务Ⅲ (社会服务) 0分 📉C级">
+      <span class="hm-name">本地生活服务Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="人力资源服务 (社会服务) 0分 📉C级">
+      <span class="hm-name">人力资源服务</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他专业服务 (社会服务) 0分 📉C级">
+      <span class="hm-name">其他专业服务</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="餐饮 (社会服务) 0分 📉C级">
+      <span class="hm-name">餐饮</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="博彩 (社会服务) 0分 📉C级">
+      <span class="hm-name">博彩</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="学历教育 (社会服务) 0分 📉C级">
+      <span class="hm-name">学历教育</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="教育运营及其他 (社会服务) 0分 📉C级">
+      <span class="hm-name">教育运营及其他</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他银行Ⅲ (银行) 0分 📉C级">
+      <span class="hm-name">其他银行Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="期货 (非银金融) 0分 📉C级">
+      <span class="hm-name">期货</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="信托 (非银金融) 0分 📉C级">
+      <span class="hm-name">信托</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="租赁 (非银金融) 0分 📉C级">
+      <span class="hm-name">租赁</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="金融信息服务 (非银金融) 0分 📉C级">
+      <span class="hm-name">金融信息服务</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他多元金融 (非银金融) 0分 📉C级">
+      <span class="hm-name">其他多元金融</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="防水材料 (建筑材料) 0分 📉C级">
+      <span class="hm-name">防水材料</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="涂料 (建筑材料) 0分 📉C级">
+      <span class="hm-name">涂料</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="综合电力设备商 (电力设备) 0分 📉C级">
+      <span class="hm-name">综合电力设备商</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="硅料硅片 (电力设备) 0分 📉C级">
+      <span class="hm-name">硅料硅片</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="逆变器 (电力设备) 0分 📉C级">
+      <span class="hm-name">逆变器</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="风电整机 (电力设备) 0分 📉C级">
+      <span class="hm-name">风电整机</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="燃料电池 (电力设备) 0分 📉C级">
+      <span class="hm-name">燃料电池</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="农用机械 (机械设备) 0分 📉C级">
+      <span class="hm-name">农用机械</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="广告媒体 (传媒) 0分 📉C级">
+      <span class="hm-name">广告媒体</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="院线 (传媒) 0分 📉C级">
+      <span class="hm-name">院线</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="视频媒体 (传媒) 0分 📉C级">
+      <span class="hm-name">视频媒体</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="音频媒体 (传媒) 0分 📉C级">
+      <span class="hm-name">音频媒体</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="图片媒体 (传媒) 0分 📉C级">
+      <span class="hm-name">图片媒体</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="文字媒体 (传媒) 0分 📉C级">
+      <span class="hm-name">文字媒体</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他数字媒体 (传媒) 0分 📉C级">
+      <span class="hm-name">其他数字媒体</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="社交Ⅲ (传媒) 0分 📉C级">
+      <span class="hm-name">社交Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="其他出版 (传媒) 0分 📉C级">
+      <span class="hm-name">其他出版</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="电信运营商 (通信) 0分 📉C级">
+      <span class="hm-name">电信运营商</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="油气开采Ⅲ (石油石化) 0分 📉C级">
+      <span class="hm-name">油气开采Ⅲ</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="洗护用品 (美容护理) 0分 📉C级">
+      <span class="hm-name">洗护用品</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="医美耗材 (美容护理) 0分 📉C级">
+      <span class="hm-name">医美耗材</span><span class="hm-score">0</span></div><div class="hm-cell" style="background:#444444" title="医美服务 (美容护理) 0分 📉C级">
+      <span class="hm-name">医美服务</span><span class="hm-score">0</span></div></div>
+
+<h2>🔥📈 S/A级板块详情</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>级</th><th>板块</th><th>总分</th><th>季度(30)</th><th>月度(30)</th><th>周度(40)</th></tr></thead>
+<tbody><tr>
+      <td>🔥S</td>
+      <td><b>复合肥</b><br><small>基础化工 → 农化制品</small></td>
+      <td class="num">87</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>8.8% / 25.8%</small></td>
+      <td class="num">30<br><small>N=0.82 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>食品及饲料添加剂</b><br><small>基础化工 → 化学制品</small></td>
+      <td class="num">85</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>7.6% / 17.8%</small></td>
+      <td class="num">30<br><small>N=0.86 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>氮肥</b><br><small>基础化工 → 农化制品</small></td>
+      <td class="num">85</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>4.0% / 28.4%</small></td>
+      <td class="num">30<br><small>N=0.81 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>风电零部件</b><br><small>电力设备 → 风电设备</small></td>
+      <td class="num">85</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>4.7% / 22.5%</small></td>
+      <td class="num">30<br><small>N=0.87 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>通信线缆及配套</b><br><small>通信 → 通信设备</small></td>
+      <td class="num">85</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">30<br><small>38.3% / 94.1%</small></td>
+      <td class="num">25<br><small>N=0.75 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>非金属材料Ⅲ</b><br><small>基础化工 → 非金属材料Ⅱ</small></td>
+      <td class="num">84</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">29<br><small>16.5% / 32.6%</small></td>
+      <td class="num">25<br><small>N=0.72 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>光伏发电</b><br><small>公用事业 → 电力</small></td>
+      <td class="num">82</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>8.5% / 24.8%</small></td>
+      <td class="num">25<br><small>N=0.71 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>配电设备</b><br><small>电力设备 → 电网设备</small></td>
+      <td class="num">81</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">26<br><small>11.3% / 20.6%</small></td>
+      <td class="num">25<br><small>N=0.65 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>LED</b><br><small>电子 → 光学光电子</small></td>
+      <td class="num">80</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>4.4% / 23.6%</small></td>
+      <td class="num">25<br><small>N=0.77 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>照明设备Ⅲ</b><br><small>家用电器 → 照明设备Ⅱ</small></td>
+      <td class="num">80</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>9.9% / 15.5%</small></td>
+      <td class="num">25<br><small>N=0.71 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>园林工程</b><br><small>建筑装饰 → 基础建设</small></td>
+      <td class="num">80</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>8.2% / 13.2%</small></td>
+      <td class="num">25<br><small>N=0.77 RSI✗</small></td>
+    </tr><tr>
+      <td>🔥S</td>
+      <td><b>激光设备</b><br><small>机械设备 → 自动化设备</small></td>
+      <td class="num">80</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">30<br><small>28.5% / 47.3%</small></td>
+      <td class="num">20<br><small>N=0.68 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>热力��务</b><br><small>公用事业 → 电力</small></td>
+      <td class="num">79</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">24<br><small>6.3% / 14.1%</small></td>
+      <td class="num">30<br><small>N=0.85 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>化学工程</b><br><small>建筑装饰 → 专业工程</small></td>
+      <td class="num">79</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">24<br><small>3.9% / 22.9%</small></td>
+      <td class="num">25<br><small>N=0.80 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>线缆部件及其他</b><br><small>电力设备 → 电网设备</small></td>
+      <td class="num">79</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">29<br><small>13.4% / 37.4%</small></td>
+      <td class="num">20<br><small>N=0.67 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>动力煤</b><br><small>煤炭 → 煤炭开采</small></td>
+      <td class="num">79</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">24<br><small>8.1% / 11.1%</small></td>
+      <td class="num">30<br><small>N=0.85 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>膜材料</b><br><small>基础化工 → 塑料</small></td>
+      <td class="num">78</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">28<br><small>12.8% / 37.7%</small></td>
+      <td class="num">20<br><small>N=0.76 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>磷肥及磷化工</b><br><small>基础化工 → 农化制品</small></td>
+      <td class="num">78</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">28<br><small>12.5% / 39.4%</small></td>
+      <td class="num">20<br><small>N=0.69 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>固废治理</b><br><small>环保 → 环境治理</small></td>
+      <td class="num">78</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">23<br><small>5.2% / 13.7%</small></td>
+      <td class="num">25<br><small>N=0.76 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>合成树脂</b><br><small>基础化工 → 塑料</small></td>
+      <td class="num">77</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>6.9% / 31.8%</small></td>
+      <td class="num">20<br><small>N=0.71 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>电能综合服务</b><br><small>公用事业 → 电力</small></td>
+      <td class="num">77</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">27<br><small>12.2% / 23.7%</small></td>
+      <td class="num">25<br><small>N=0.78 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>环保设备Ⅲ</b><br><small>环保 → 环保设备Ⅱ</small></td>
+      <td class="num">77</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>9.7% / 23.4%</small></td>
+      <td class="num">20<br><small>N=0.67 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>煤化工</b><br><small>基础化工 → 化学原料</small></td>
+      <td class="num">76</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">21<br><small>-0.6% / 27.1%</small></td>
+      <td class="num">30<br><small>N=0.91 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>油品石化贸易</b><br><small>石油石化 → 炼化及贸易</small></td>
+      <td class="num">76</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">21<br><small>1.1% / 16.9%</small></td>
+      <td class="num">30<br><small>N=0.84 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>玻纤制造</b><br><small>建筑材料 → 玻璃玻纤</small></td>
+      <td class="num">75</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">30<br><small>25.6% / 81.6%</small></td>
+      <td class="num">15<br><small>N=0.51 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他自动化设备</b><br><small>机械设备 → 自动化设备</small></td>
+      <td class="num">75</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">30<br><small>15.2% / 48.7%</small></td>
+      <td class="num">15<br><small>N=0.53 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>基建市政工程</b><br><small>建筑装饰 → 基础建设</small></td>
+      <td class="num">74</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">19<br><small>2.9% / 5.3%</small></td>
+      <td class="num">30<br><small>N=0.88 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>输变电设备</b><br><small>电力设备 → 电网设备</small></td>
+      <td class="num">74</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">29<br><small>12.2% / 43.6%</small></td>
+      <td class="num">15<br><small>N=0.50 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>焦煤</b><br><small>煤炭 → 煤炭开采</small></td>
+      <td class="num">74</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">24<br><small>5.5% / 13.1%</small></td>
+      <td class="num">25<br><small>N=0.77 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>无机盐</b><br><small>基础化工 → 化学原料</small></td>
+      <td class="num">73</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">28<br><small>8.9% / 30.7%</small></td>
+      <td class="num">15<br><small>N=0.59 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>炭黑</b><br><small>基础化工 → 橡胶</small></td>
+      <td class="num">73</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">18<br><small>1.7% / 7.6%</small></td>
+      <td class="num">30<br><small>N=0.80 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>电子化学品Ⅲ</b><br><small>电子 → 电子化学品Ⅱ</small></td>
+      <td class="num">73</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">28<br><small>10.3% / 36.8%</small></td>
+      <td class="num">15<br><small>N=0.52 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>国际工程</b><br><small>建筑装饰 → 专业工程</small></td>
+      <td class="num">73</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">18<br><small>0.3% / 10.0%</small></td>
+      <td class="num">25<br><small>N=0.77 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>焦炭Ⅲ</b><br><small>煤炭 → 焦炭Ⅱ</small></td>
+      <td class="num">73</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">23<br><small>5.9% / 8.9%</small></td>
+      <td class="num">25<br><small>N=0.70 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他种植业</b><br><small>农林牧渔 → 种植业</small></td>
+      <td class="num">72</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">22<br><small>2.7% / 17.8%</small></td>
+      <td class="num">25<br><small>N=0.72 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>氯碱</b><br><small>基础化工 → 化学原料</small></td>
+      <td class="num">72</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">27<br><small>5.7% / 30.1%</small></td>
+      <td class="num">20<br><small>N=0.67 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>航运</b><br><small>交通运输 → 航运港口</small></td>
+      <td class="num">72</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>13.5% / 22.5%</small></td>
+      <td class="num">15<br><small>N=0.46 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>光伏电池组件</b><br><small>电力设备 → 光伏设备</small></td>
+      <td class="num">72</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">22<br><small>1.8% / 15.7%</small></td>
+      <td class="num">20<br><small>N=0.56 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>电网自动化设备</b><br><small>电力设备 → 电网设备</small></td>
+      <td class="num">72</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>8.1% / 24.7%</small></td>
+      <td class="num">15<br><small>N=0.56 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他化学原料</b><br><small>基础化工 → 化学原料</small></td>
+      <td class="num">71</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">21<br><small>-0.6% / 26.1%</small></td>
+      <td class="num">25<br><small>N=0.73 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>印制电路板</b><br><small>电子 → 元件</small></td>
+      <td class="num">71</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">26<br><small>12.9% / 20.8%</small></td>
+      <td class="num">20<br><small>N=0.63 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>棉纺</b><br><small>纺织服饰 → 纺织制造</small></td>
+      <td class="num">71</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">21<br><small>2.8% / 14.7%</small></td>
+      <td class="num">20<br><small>N=0.69 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>钢结构</b><br><small>建筑装饰 → 专业工程</small></td>
+      <td class="num">71</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">26<br><small>6.5% / 27.5%</small></td>
+      <td class="num">15<br><small>N=0.57 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>电工仪器仪表</b><br><small>电力设备 → 电网设备</small></td>
+      <td class="num">71</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">26<br><small>8.0% / 22.1%</small></td>
+      <td class="num">15<br><small>N=0.59 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>粘胶</b><br><small>基础化工 → 化学纤维</small></td>
+      <td class="num">70</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">20<br><small>-2.0% / 24.9%</small></td>
+      <td class="num">25<br><small>N=0.69 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>风力发电</b><br><small>公用事业 → 电力</small></td>
+      <td class="num">70</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">20<br><small>4.0% / 6.4%</small></td>
+      <td class="num">25<br><small>N=0.78 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>电池化学品</b><br><small>电力设备 → 电池</small></td>
+      <td class="num">70</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">20<br><small>5.0% / 3.5%</small></td>
+      <td class="num">25<br><small>N=0.79 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>磨具磨料</b><br><small>机械设备 → 通用设备</small></td>
+      <td class="num">70</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">30<br><small>15.9% / 50.2%</small></td>
+      <td class="num">10<br><small>N=0.43 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>铝</b><br><small>有色金属 → 工业金属</small></td>
+      <td class="num">69</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">19<br><small>-9.9% / 31.0%</small></td>
+      <td class="num">25<br><small>N=0.63 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>分立器件</b><br><small>电子 → 半导体</small></td>
+      <td class="num">69</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">24<br><small>3.4% / 29.4%</small></td>
+      <td class="num">15<br><small>N=0.54 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>港口</b><br><small>交通运输 → 航运港口</small></td>
+      <td class="num">69</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">19<br><small>2.7% / 7.4%</small></td>
+      <td class="num">25<br><small>N=0.61 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>综合Ⅲ</b><br><small>综合 → 综合Ⅱ</small></td>
+      <td class="num">69</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">29<br><small>17.9% / 30.5%</small></td>
+      <td class="num">10<br><small>N=0.43 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>农药</b><br><small>基础化工 → 农化制品</small></td>
+      <td class="num">68</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">23<br><small>3.4% / 19.6%</small></td>
+      <td class="num">15<br><small>N=0.65 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>综合环境治理</b><br><small>环保 → 环境治理</small></td>
+      <td class="num">68</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">28<br><small>20.1% / 24.3%</small></td>
+      <td class="num">10<br><small>N=0.52 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他塑料制品</b><br><small>基础化工 → 塑料</small></td>
+      <td class="num">67</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">22<br><small>5.4% / 11.2%</small></td>
+      <td class="num">15<br><small>N=0.59 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>油气及炼化工程</b><br><small>石油石化 → 油服工程</small></td>
+      <td class="num">67</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">27<br><small>4.3% / 49.8%</small></td>
+      <td class="num">15<br><small>N=0.46 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>板材</b><br><small>钢铁 → 普钢</small></td>
+      <td class="num">65</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>7.0% / 16.7%</small></td>
+      <td class="num">10<br><small>N=0.48 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>光学元件</b><br><small>电子 → 光学光电子</small></td>
+      <td class="num">65</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>5.9% / 17.0%</small></td>
+      <td class="num">10<br><small>N=0.50 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>金属包装</b><br><small>轻工制造 → 包装印刷</small></td>
+      <td class="num">65</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>1.7% / 44.6%</small></td>
+      <td class="num">10<br><small>N=0.41 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他电源设备Ⅲ</b><br><small>电力设备 → 其他电源设备Ⅱ</small></td>
+      <td class="num">65</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">25<br><small>5.1% / 28.3%</small></td>
+      <td class="num">10<br><small>N=0.43 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>水务及水治理</b><br><small>环保 → 环境治理</small></td>
+      <td class="num">65</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">20<br><small>3.9% / 6.3%</small></td>
+      <td class="num">20<br><small>N=0.69 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>被动元件</b><br><small>电子 → 元件</small></td>
+      <td class="num">64</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">29<br><small>15.9% / 30.0%</small></td>
+      <td class="num">5<br><small>N=0.32 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>娱乐用品</b><br><small>轻工制造 → 文娱用品</small></td>
+      <td class="num">64</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">24<br><small>7.3% / 13.1%</small></td>
+      <td class="num">15<br><small>N=0.48 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>制冷空调设备</b><br><small>机械设备 → 通用设备</small></td>
+      <td class="num">64</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">29<br><small>14.8% / 33.1%</small></td>
+      <td class="num">10<br><small>N=0.44 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他小金属</b><br><small>有色金属 → 小金属</small></td>
+      <td class="num">63</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">28<br><small>7.2% / 61.9%</small></td>
+      <td class="num">5<br><small>N=0.14 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他专业工程</b><br><small>建筑装饰 → 专业工程</small></td>
+      <td class="num">63</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">23<br><small>2.5% / 27.1%</small></td>
+      <td class="num">10<br><small>N=0.39 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>金属制品</b><br><small>机械设备 → 通用设备</small></td>
+      <td class="num">63</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">28<br><small>8.7% / 39.5%</small></td>
+      <td class="num">5<br><small>N=0.22 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>能源及重型设备</b><br><small>机械设备 → 专用设备</small></td>
+      <td class="num">63</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">28<br><small>8.4% / 34.4%</small></td>
+      <td class="num">5<br><small>N=0.29 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他金属新材料</b><br><small>有色金属 → 金属新材料</small></td>
+      <td class="num">62</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>6.6% / 31.2%</small></td>
+      <td class="num">5<br><small>N=0.09 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>光伏辅材</b><br><small>电力设备 → 光伏设备</small></td>
+      <td class="num">62</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>7.7% / 32.0%</small></td>
+      <td class="num">5<br><small>N=0.29 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他通用设备</b><br><small>机械设备 → 通用设备</small></td>
+      <td class="num">62</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">27<br><small>8.4% / 27.8%</small></td>
+      <td class="num">5<br><small>N=0.27 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>面板</b><br><small>电子 → 光学光电子</small></td>
+      <td class="num">61</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">21<br><small>2.1% / 13.7%</small></td>
+      <td class="num">10<br><small>N=0.48 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>酒店</b><br><small>社会服务 → 酒店餐饮</small></td>
+      <td class="num">61</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">21<br><small>3.7% / 11.7%</small></td>
+      <td class="num">10<br><small>N=0.60 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他专用设备</b><br><small>机械设备 → 专用设备</small></td>
+      <td class="num">61</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">26<br><small>7.0% / 23.2%</small></td>
+      <td class="num">5<br><small>N=0.32 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>其他石化</b><br><small>石油石化 → 炼化及贸易</small></td>
+      <td class="num">61</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">26<br><small>7.9% / 27.3%</small></td>
+      <td class="num">5<br><small>N=0.24 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>大气治理</b><br><small>环保 → 环境治理</small></td>
+      <td class="num">61</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">26<br><small>11.3% / 21.8%</small></td>
+      <td class="num">10<br><small>N=0.60 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>家纺</b><br><small>纺织服饰 → 服装家纺</small></td>
+      <td class="num">60</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">15<br><small>-2.1% / 3.4%</small></td>
+      <td class="num">20<br><small>N=0.69 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>燃气Ⅲ</b><br><small>公用事业 → 燃气Ⅱ</small></td>
+      <td class="num">60</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">20<br><small>1.8% / 11.2%</small></td>
+      <td class="num">15<br><small>N=0.44 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>火电设备</b><br><small>电力设备 → 其他电源设备Ⅱ</small></td>
+      <td class="num">60</td>
+      <td class="num">25<br><small>MA3>MA6 ✓, 近3月涨2/3</small></td>
+      <td class="num">25<br><small>13.3% / 14.0%</small></td>
+      <td class="num">10<br><small>N=0.49 RSI✗</small></td>
+    </tr><tr>
+      <td>📈A</td>
+      <td><b>通信终端及配件</b><br><small>通信 → 通信设备</small></td>
+      <td class="num">60</td>
+      <td class="num">30<br><small>MA3>MA6 ✓, 近3月涨3/3</small></td>
+      <td class="num">20<br><small>1.1% / 13.4%</small></td>
+      <td class="num">10<br><small>N=0.53 RSI✗</small></td>
+    </tr></tbody>
+</table>
+</div>
+
+<h2>🎯 多层级共振 (一级+三级都强)</h2>
+<div class="res-item">
+        <div class="res-stock"><b>金正大</b> (002470.SZ) — 综合 67</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.86 RSI 两连除=1.220</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>莱茵生物</b> (002166.SZ) — 综合 66</div>
+        <div class="res-chain">基础化工 → 化学制品 → 食品及饲料添加剂</div>
+        <div class="res-detail">N=0.84 RSI 两连除=1.077</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>梅花生物</b> (600873.SH) — 综合 66</div>
+        <div class="res-chain">基础化工 → 化学制品 → 食品及饲料添加剂</div>
+        <div class="res-detail">N=0.88 RSI 两连除=1.045</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>星湖科技</b> (600866.SH) — 综合 66</div>
+        <div class="res-chain">基础化工 → 化学制品 → 食品及饲料添加剂</div>
+        <div class="res-detail">N=0.87 RSI 两连除=1.008</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>亚香股份</b> (301220.SZ) — 综合 66</div>
+        <div class="res-chain">基础化工 → 化学制品 → 食品及饲料添加剂</div>
+        <div class="res-detail">N=0.90 RSI 两连除=1.003</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>潞化科技</b> (600691.SH) — 综合 66</div>
+        <div class="res-chain">基础化工 → 农化制品 → 氮肥</div>
+        <div class="res-detail">N=1.00 RSI 两连除=1.132</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>赤天化</b> (600227.SH) — 综合 66</div>
+        <div class="res-chain">基础化工 → 农化制品 → 氮肥</div>
+        <div class="res-detail">N=1.00 RSI 两连除=1.163</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>湖北宜化</b> (000422.SZ) — 综合 66</div>
+        <div class="res-chain">基础化工 → 农化制品 → 氮肥</div>
+        <div class="res-detail">N=0.83 RSI 两连除=1.059</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>新强联</b> (300850.SZ) — 综合 66</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.81 RSI 两连除=1.139</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>天顺风能</b> (002531.SZ) — 综合 66</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=1.00 RSI 两连除=1.104</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>大金重工</b> (002487.SZ) — 综合 66</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=1.00 RSI 两连除=1.321</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>金雷股份</b> (300443.SZ) — 综合 66</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.89 RSI 两连除=1.197</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>通裕重工</b> (300185.SZ) — 综合 66</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=1.00 RSI 两连除=1.233</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>宏德股份</b> (301163.SZ) — 综合 66</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.85 RSI 两连除=1.067</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>金开新能</b> (600821.SH) — 综合 65</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.81 RSI 两连除=1.014</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>利亚德</b> (300296.SZ) — 综合 64</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.81 RSI 两连除=1.078</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>三雄极光</b> (300625.SZ) — 综合 64</div>
+        <div class="res-chain">家用电器 → 照明设备Ⅱ → 照明设备Ⅲ</div>
+        <div class="res-detail">N=0.83 RSI 两连除=1.039</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>勤上股份</b> (002638.SZ) — 综合 64</div>
+        <div class="res-chain">家用电器 → 照明设备Ⅱ → 照明设备Ⅲ</div>
+        <div class="res-detail">N=0.87 RSI 两连除=1.017</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>史丹利</b> (002588.SZ) — 综合 62</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.77 RSI 两连除=1.049</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>天禾股份</b> (002999.SZ) — 综合 62</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.73 RSI 两连除=1.005</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>芭田股份</b> (002170.SZ) — 综合 62</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.74 RSI 两连除=1.012</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>红四方</b> (603395.SH) — 综合 62</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.80 RSI 两连除=1.012</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>富邦科技</b> (300387.SZ) — 综合 62</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.65 RSI 两连除=1.061</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>四川美丰</b> (000731.SZ) — 综合 62</div>
+        <div class="res-chain">基础化工 → 农化制品 → 氮肥</div>
+        <div class="res-detail">N=0.71 RSI 两连除=1.045</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>双一科技</b> (300690.SZ) — 综合 62</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.78 RSI 两连除=1.349</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>天能重工</b> (300569.SZ) — 综合 62</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.79 RSI 两连除=1.166</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>中环海陆</b> (301040.SZ) — 综合 62</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.67 RSI 两连除=1.065</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>盘古智能</b> (301456.SZ) — 综合 62</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.74 RSI 两连除=1.114</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>亨通光电</b> (600487.SH) — 综合 62</div>
+        <div class="res-chain">通信 → 通信设备 → 通信线缆及配套</div>
+        <div class="res-detail">N=0.75 RSI 两连除=1.006</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>中天科技</b> (600522.SH) — 综合 62</div>
+        <div class="res-chain">通信 → 通信设备 → 通信线缆及配套</div>
+        <div class="res-detail">N=0.79 RSI 两连除=1.156</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>华脉科技</b> (603042.SH) — 综合 62</div>
+        <div class="res-chain">通信 → 通信设备 → 通信线缆及配套</div>
+        <div class="res-detail">N=0.76 RSI 两连除=1.026</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>长飞光纤</b> (601869.SH) — 综合 62</div>
+        <div class="res-chain">通信 → 通信设备 → 通信线缆及配套</div>
+        <div class="res-detail">N=0.74 RSI 两连除=1.231</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>泰胜风能</b> (300129.SZ) — 综合 61</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.87 RSI 两连除=1.198</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>常友科技</b> (301557.SZ) — 综合 61</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.82 RSI 两连除=1.073</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>联瑞新材</b> (688300.SH) — 综合 61</div>
+        <div class="res-chain">基础化工 → 非金属材料Ⅱ → 非金属材料Ⅲ</div>
+        <div class="res-detail">N=0.71 RSI 两连除=1.147</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>索通发展</b> (603612.SH) — 综合 61</div>
+        <div class="res-chain">基础化工 → 非金属材料Ⅱ → 非金属材料Ⅲ</div>
+        <div class="res-detail">N=0.67 RSI 两连除=1.178</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>力量钻石</b> (301071.SZ) — 综合 61</div>
+        <div class="res-chain">基础化工 → 非金属材料Ⅱ → 非金属材料Ⅲ</div>
+        <div class="res-detail">N=0.66 RSI 两连除=1.115</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>美农生物</b> (301156.SZ) — 综合 60</div>
+        <div class="res-chain">基础化工 → 化学制品 → 食品及饲料添加剂</div>
+        <div class="res-detail">N=0.82 RSI 两连除=0.994</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>新和成</b> (002001.SZ) — 综合 60</div>
+        <div class="res-chain">基础化工 → 化学制品 → 食品及饲料添加剂</div>
+        <div class="res-detail">N=0.86 RSI 两连除=0.924</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>安迪苏</b> (600299.SH) — 综合 60</div>
+        <div class="res-chain">基础化工 → 化学制品 → 食品及饲料添加剂</div>
+        <div class="res-detail">N=0.95 RSI 两连除=0.954</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>泸天化</b> (000912.SZ) — 综合 60</div>
+        <div class="res-chain">基础化工 → 农化制品 → 氮肥</div>
+        <div class="res-detail">N=0.91 RSI 两连除=0.953</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>浙江新能</b> (600032.SH) — 综合 60</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.73 RSI 两连除=1.045</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>新筑股份</b> (002480.SZ) — 综合 60</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.66 RSI 两连除=1.027</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>兆新股份</b> (002256.SZ) — 综合 60</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.78 RSI 两连除=1.050</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>芯能科技</b> (603105.SH) — 综合 60</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.70 RSI 两连除=1.055</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>京运通</b> (601908.SH) — 综合 60</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.69 RSI 两连除=1.040</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>晶科科技</b> (601778.SH) — 综合 60</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.72 RSI 两连除=1.174</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>明阳电气</b> (301291.SZ) — 综合 60</div>
+        <div class="res-chain">电力设备 → 电网设备 → 配电设备</div>
+        <div class="res-detail">N=0.68 RSI 两连除=1.040</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>国星光电</b> (002449.SZ) — 综合 60</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.79 RSI 两连除=1.039</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>瑞丰光电</b> (300241.SZ) — 综合 60</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.64 RSI 两连除=1.028</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>洲明科技</b> (300232.SZ) — 综合 60</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.65 RSI 两连除=1.099</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>东方新能</b> (002310.SZ) — 综合 60</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.77 RSI 两连除=1.075</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>坤彩科技</b> (603826.SH) — 综合 59</div>
+        <div class="res-chain">基础化工 → 非金属材料Ⅱ → 非金属材料Ⅲ</div>
+        <div class="res-detail">N=0.80 RSI 两连除=0.897</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>奥拓电子</b> (002587.SZ) — 综合 59</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.80 RSI 两连除=1.067</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>棕榈股份</b> (002431.SZ) — 综合 59</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.82 RSI 两连除=1.034</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>云图控股</b> (002539.SZ) — 综合 58</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.51 RSI 两连除=1.054</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>美丽生态</b> (000010.SZ) — 综合 58</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.96 RSI 两连除=0.997</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>海力风电</b> (301155.SZ) — 综合 57</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.63 RSI 两连除=1.127</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>威力传动</b> (300904.SZ) — 综合 57</div>
+        <div class="res-chain">电力设备 → 风电设备 → 风电零部件</div>
+        <div class="res-detail">N=0.62 RSI 两连除=1.151</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>特发信息</b> (000070.SZ) — 综合 57</div>
+        <div class="res-chain">通信 → 通信设备 → 通信线缆及配套</div>
+        <div class="res-detail">N=0.52 RSI 两连除=1.049</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>长盈通</b> (688143.SH) — 综合 57</div>
+        <div class="res-chain">通信 → 通信设备 → 通信线缆及配套</div>
+        <div class="res-detail">N=0.51 RSI 两连除=1.015</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>联建光电</b> (300269.SZ) — 综合 57</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.71 RSI 两连除=1.014</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>大族激光</b> (002008.SZ) — 综合 57</div>
+        <div class="res-chain">机械设备 → 自动化设备 → 激光设备</div>
+        <div class="res-detail">N=0.74 RSI 两连除=1.027</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>华鲁恒升</b> (600426.SH) — 综合 56</div>
+        <div class="res-chain">基础化工 → 农化制品 → 氮肥</div>
+        <div class="res-detail">N=0.69 RSI 两连除=0.956</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>众智科技</b> (301361.SZ) — 综合 55</div>
+        <div class="res-chain">电力设备 → 电网设备 → 配电设备</div>
+        <div class="res-detail">N=0.42 RSI 两连除=1.018</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>三友联众</b> (300932.SZ) — 综合 55</div>
+        <div class="res-chain">电力设备 → 电网设备 → 配电设备</div>
+        <div class="res-detail">N=0.56 RSI 两连除=1.053</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>万润科技</b> (002654.SZ) — 综合 55</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.63 RSI 两连除=1.082</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>小崧股份</b> (002723.SZ) — 综合 55</div>
+        <div class="res-chain">家用电器 → 照明设备Ⅱ → 照明设备Ⅲ</div>
+        <div class="res-detail">N=0.41 RSI 两连除=1.014</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>节能铁汉</b> (300197.SZ) — 综合 55</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.48 RSI 两连除=1.064</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>杭州园林</b> (300649.SZ) — 综合 55</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.66 RSI 两连除=1.056</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>太阳能</b> (000591.SZ) — 综合 54</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.61 RSI 两连除=0.934</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>林洋能源</b> (601222.SH) — 综合 54</div>
+        <div class="res-chain">公用事业 → 电力 → 光伏发电</div>
+        <div class="res-detail">N=0.79 RSI 两连除=0.994</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>北京科锐</b> (002350.SZ) — 综合 54</div>
+        <div class="res-chain">电力设备 → 电网设备 → 配电设备</div>
+        <div class="res-detail">N=0.64 RSI 两连除=0.925</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>百利电气</b> (600468.SH) — 综合 54</div>
+        <div class="res-chain">电力设备 → 电网设备 → 配电设备</div>
+        <div class="res-detail">N=0.79 RSI 两连除=0.909</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>雷曼光电</b> (300162.SZ) — 综合 54</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.70 RSI 两连除=0.961</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>阳光照明</b> (600261.SH) — 综合 54</div>
+        <div class="res-chain">家用电器 → 照明设备Ⅱ → 照明设备Ⅲ</div>
+        <div class="res-detail">N=0.74 RSI 两连除=0.982</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>汇绿生态</b> (001267.SZ) — 综合 54</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.73 RSI 两连除=0.858</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>华工科技</b> (000988.SZ) — 综合 54</div>
+        <div class="res-chain">机械设备 → 自动化设备 → 激光设备</div>
+        <div class="res-detail">N=0.66 RSI 两连除=0.810</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>司尔特</b> (002538.SZ) — 综合 53</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.73 RSI 两连除=0.944</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>浙农股份</b> (002758.SZ) — 综合 53</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.76 RSI 两连除=0.975</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>新洋丰</b> (000902.SZ) — 综合 53</div>
+        <div class="res-chain">基础化工 → 农化制品 → 复合肥</div>
+        <div class="res-detail">N=0.64 RSI 两连除=0.906</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>温州宏丰</b> (300283.SZ) — 综合 52</div>
+        <div class="res-chain">电力设备 → 电网设备 → 配电设备</div>
+        <div class="res-detail">N=0.69 RSI 两连除=1.038</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>木林森</b> (002745.SZ) — 综合 52</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.66 RSI 两连除=1.102</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>芯瑞达</b> (002983.SZ) — 综合 52</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.53 RSI 两连除=1.002</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>文科股份</b> (002775.SZ) — 综合 52</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.78 RSI 两连除=1.004</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>永鼎股份</b> (600105.SH) — 综合 51</div>
+        <div class="res-chain">通信 → 通信设备 → 通信线缆及配套</div>
+        <div class="res-detail">N=0.35 RSI 两连除=1.136</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>聚飞光电</b> (300303.SZ) — 综合 51</div>
+        <div class="res-chain">电子 → 光学光电子 → LED</div>
+        <div class="res-detail">N=0.61 RSI 两连除=0.819</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>联域股份</b> (001326.SZ) — 综合 51</div>
+        <div class="res-chain">家用电器 → 照明设备Ⅱ → 照明设备Ⅲ</div>
+        <div class="res-detail">N=0.63 RSI 两连除=0.963</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>普邦股份</b> (002663.SZ) — 综合 51</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.79 RSI 两连除=0.950</div>
+      </div><div class="res-item">
+        <div class="res-stock"><b>诚邦股份</b> (603316.SH) — 综合 51</div>
+        <div class="res-chain">建筑装饰 → 基础建设 → 园林工程</div>
+        <div class="res-detail">N=0.65 RSI 两连除=0.810</div>
+      </div>
+
+<h2>📋 选股结果 (Top 80)</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>个股</th><th>板块</th><th>综合</th><th>股票分</th><th>N值</th><th>RSI 6/12/24</th><th>两连除</th><th>1W/4W</th><th>共振</th></tr></thead>
+<tbody><tr>
+      <td><b>金正大</b><br><small>002470.SZ</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">67</td>
+      <td class="num">53</td>
+      <td class="num">0.86</td>
+      <td class="num">86/86/-<br></td>
+      <td class="num">1.220</td>
+      <td class="num">12.6%<br>58.6%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>莱茵生物</b><br><small>002166.SZ</small></td>
+      <td><small>食品及饲料添加剂</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">0.84</td>
+      <td class="num">60/59/-<br></td>
+      <td class="num">1.077</td>
+      <td class="num">4.9%<br>1.5%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>梅花生物</b><br><small>600873.SH</small></td>
+      <td><small>食品及饲料添加剂</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">0.88</td>
+      <td class="num">99/95/-<br></td>
+      <td class="num">1.045</td>
+      <td class="num">8.1%<br>16.6%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>星湖科技</b><br><small>600866.SH</small></td>
+      <td><small>食品及饲料添加剂</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">0.87</td>
+      <td class="num">74/84/-<br></td>
+      <td class="num">1.008</td>
+      <td class="num">2.8%<br>10.4%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>亚香股份</b><br><small>301220.SZ</small></td>
+      <td><small>食品及饲料添加剂</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">0.90</td>
+      <td class="num">70/77/-<br></td>
+      <td class="num">1.003</td>
+      <td class="num">7.7%<br>16.9%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>潞化科技</b><br><small>600691.SH</small></td>
+      <td><small>氮肥</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">1.00</td>
+      <td class="num">89/85/-<br></td>
+      <td class="num">1.132</td>
+      <td class="num">22.4%<br>42.0%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>赤天化</b><br><small>600227.SH</small></td>
+      <td><small>氮肥</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">1.00</td>
+      <td class="num">94/82/-<br></td>
+      <td class="num">1.163</td>
+      <td class="num">32.8%<br>72.7%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>湖北宜化</b><br><small>000422.SZ</small></td>
+      <td><small>氮肥</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">0.83</td>
+      <td class="num">78/81/-<br></td>
+      <td class="num">1.059</td>
+      <td class="num">6.4%<br>25.1%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>新强联</b><br><small>300850.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">0.81</td>
+      <td class="num">59/58/-<br></td>
+      <td class="num">1.139</td>
+      <td class="num">12.8%<br>25.7%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>天顺风能</b><br><small>002531.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">1.00</td>
+      <td class="num">100/96/-<br></td>
+      <td class="num">1.104</td>
+      <td class="num">16.4%<br>39.1%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>大金重工</b><br><small>002487.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">1.00</td>
+      <td class="num">84/77/-<br></td>
+      <td class="num">1.321</td>
+      <td class="num">23.7%<br>31.8%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>金雷股份</b><br><small>300443.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">0.89</td>
+      <td class="num">53/61/-<br></td>
+      <td class="num">1.197</td>
+      <td class="num">17.1%<br>23.9%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>通裕重工</b><br><small>300185.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">1.00</td>
+      <td class="num">90/82/-<br></td>
+      <td class="num">1.233</td>
+      <td class="num">28.4%<br>40.3%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>宏德股份</b><br><small>301163.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">66</td>
+      <td class="num">53</td>
+      <td class="num">0.85</td>
+      <td class="num">69/86/-<br></td>
+      <td class="num">1.067</td>
+      <td class="num">3.7%<br>5.2%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>金开新能</b><br><small>600821.SH</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">65</td>
+      <td class="num">53</td>
+      <td class="num">0.81</td>
+      <td class="num">94/92/-<br></td>
+      <td class="num">1.014</td>
+      <td class="num">18.0%<br>78.7%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>利亚德</b><br><small>300296.SZ</small></td>
+      <td><small>LED</small><br>🔥S</td>
+      <td class="num">64</td>
+      <td class="num">53</td>
+      <td class="num">0.81</td>
+      <td class="num">90/87/-<br></td>
+      <td class="num">1.078</td>
+      <td class="num">7.7%<br>32.3%</td>
+      <td><span class="tag res">共振</span><br><small>电子</small></td>
+    </tr><tr>
+      <td><b>三雄极光</b><br><small>300625.SZ</small></td>
+      <td><small>照明设备Ⅲ</small><br>🔥S</td>
+      <td class="num">64</td>
+      <td class="num">53</td>
+      <td class="num">0.83</td>
+      <td class="num">52/75/-<br></td>
+      <td class="num">1.039</td>
+      <td class="num">2.0%<br>0.2%</td>
+      <td><span class="tag res">共振</span><br><small>家用电器</small></td>
+    </tr><tr>
+      <td><b>勤上股份</b><br><small>002638.SZ</small></td>
+      <td><small>照明设备Ⅲ</small><br>🔥S</td>
+      <td class="num">64</td>
+      <td class="num">53</td>
+      <td class="num">0.87</td>
+      <td class="num">81/73/-<br></td>
+      <td class="num">1.017</td>
+      <td class="num">14.5%<br>37.6%</td>
+      <td><span class="tag res">共振</span><br><small>家用电器</small></td>
+    </tr><tr>
+      <td><b>史丹利</b><br><small>002588.SZ</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.77</td>
+      <td class="num">68/77/-<br></td>
+      <td class="num">1.049</td>
+      <td class="num">5.4%<br>10.0%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>天禾股份</b><br><small>002999.SZ</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.73</td>
+      <td class="num">83/90/-<br></td>
+      <td class="num">1.005</td>
+      <td class="num">0.4%<br>3.9%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>芭田股份</b><br><small>002170.SZ</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.74</td>
+      <td class="num">70/77/-<br></td>
+      <td class="num">1.012</td>
+      <td class="num">0.3%<br>12.2%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>红四方</b><br><small>603395.SH</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.80</td>
+      <td class="num">63/68/-<br></td>
+      <td class="num">1.012</td>
+      <td class="num">3.7%<br>8.4%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>富邦科技</b><br><small>300387.SZ</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.65</td>
+      <td class="num">76/81/-<br></td>
+      <td class="num">1.061</td>
+      <td class="num">4.6%<br>12.7%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>四川美丰</b><br><small>000731.SZ</small></td>
+      <td><small>氮肥</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.71</td>
+      <td class="num">82/81/-<br></td>
+      <td class="num">1.045</td>
+      <td class="num">3.8%<br>18.7%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>双一科技</b><br><small>300690.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.78</td>
+      <td class="num">60/66/-<br></td>
+      <td class="num">1.349</td>
+      <td class="num">26.3%<br>23.1%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>天能重工</b><br><small>300569.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.79</td>
+      <td class="num">84/82/-<br></td>
+      <td class="num">1.166</td>
+      <td class="num">17.9%<br>26.1%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>中环海陆</b><br><small>301040.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.67</td>
+      <td class="num">83/70/-<br></td>
+      <td class="num">1.065</td>
+      <td class="num">6.9%<br>7.9%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>盘古智能</b><br><small>301456.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.74</td>
+      <td class="num">53/63/-<br></td>
+      <td class="num">1.114</td>
+      <td class="num">7.8%<br>10.3%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>亨通光电</b><br><small>600487.SH</small></td>
+      <td><small>通信线缆及配套</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.75</td>
+      <td class="num">100/97/-<br></td>
+      <td class="num">1.006</td>
+      <td class="num">2.6%<br>35.4%</td>
+      <td><span class="tag res">共振</span><br><small>通信</small></td>
+    </tr><tr>
+      <td><b>中天科技</b><br><small>600522.SH</small></td>
+      <td><small>通信线缆及配套</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.79</td>
+      <td class="num">85/85/-<br></td>
+      <td class="num">1.156</td>
+      <td class="num">8.7%<br>35.8%</td>
+      <td><span class="tag res">共振</span><br><small>通信</small></td>
+    </tr><tr>
+      <td><b>华脉科技</b><br><small>603042.SH</small></td>
+      <td><small>通信线缆及配套</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.76</td>
+      <td class="num">80/74/-<br></td>
+      <td class="num">1.026</td>
+      <td class="num">3.3%<br>7.5%</td>
+      <td><span class="tag res">共振</span><br><small>通信</small></td>
+    </tr><tr>
+      <td><b>长飞光纤</b><br><small>601869.SH</small></td>
+      <td><small>通信线缆及配套</small><br>🔥S</td>
+      <td class="num">62</td>
+      <td class="num">46</td>
+      <td class="num">0.74</td>
+      <td class="num">89/85/-<br></td>
+      <td class="num">1.231</td>
+      <td class="num">13.5%<br>38.4%</td>
+      <td><span class="tag res">共振</span><br><small>通信</small></td>
+    </tr><tr>
+      <td><b>泰胜风能</b><br><small>300129.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">61</td>
+      <td class="num">45</td>
+      <td class="num">0.87</td>
+      <td class="num">42/69/-<br></td>
+      <td class="num">1.198</td>
+      <td class="num">13.5%<br>13.0%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>常友科技</b><br><small>301557.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">61</td>
+      <td class="num">45</td>
+      <td class="num">0.82</td>
+      <td class="num">38/20/-<br></td>
+      <td class="num">1.073</td>
+      <td class="num">9.5%<br>11.6%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>联瑞新材</b><br><small>688300.SH</small></td>
+      <td><small>非金属材料Ⅲ</small><br>🔥S</td>
+      <td class="num">61</td>
+      <td class="num">46</td>
+      <td class="num">0.71</td>
+      <td class="num">78/78/-<br></td>
+      <td class="num">1.147</td>
+      <td class="num">21.3%<br>52.1%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>索通发展</b><br><small>603612.SH</small></td>
+      <td><small>非金属材料Ⅲ</small><br>🔥S</td>
+      <td class="num">61</td>
+      <td class="num">46</td>
+      <td class="num">0.67</td>
+      <td class="num">66/71/-<br></td>
+      <td class="num">1.178</td>
+      <td class="num">6.6%<br>8.1%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>力量钻石</b><br><small>301071.SZ</small></td>
+      <td><small>非金属材料Ⅲ</small><br>🔥S</td>
+      <td class="num">61</td>
+      <td class="num">46</td>
+      <td class="num">0.66</td>
+      <td class="num">79/78/-<br></td>
+      <td class="num">1.115</td>
+      <td class="num">7.2%<br>27.8%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>美农生物</b><br><small>301156.SZ</small></td>
+      <td><small>食品及饲料添加剂</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">43</td>
+      <td class="num">0.82</td>
+      <td class="num">73/84/-<br></td>
+      <td class="num">0.994</td>
+      <td class="num">0.9%<br>1.8%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>新和成</b><br><small>002001.SZ</small></td>
+      <td><small>食品及饲料添加剂</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">43</td>
+      <td class="num">0.86</td>
+      <td class="num">96/96/-<br></td>
+      <td class="num">0.924</td>
+      <td class="num">6.5%<br>30.0%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>安迪苏</b><br><small>600299.SH</small></td>
+      <td><small>食品及饲料添加剂</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">43</td>
+      <td class="num">0.95</td>
+      <td class="num">99/96/-<br></td>
+      <td class="num">0.954</td>
+      <td class="num">14.5%<br>61.7%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>泸天化</b><br><small>000912.SZ</small></td>
+      <td><small>氮肥</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">43</td>
+      <td class="num">0.91</td>
+      <td class="num">89/87/-<br></td>
+      <td class="num">0.953</td>
+      <td class="num">8.7%<br>30.6%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>浙江新能</b><br><small>600032.SH</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.73</td>
+      <td class="num">77/81/-<br></td>
+      <td class="num">1.045</td>
+      <td class="num">6.4%<br>13.4%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>新筑股份</b><br><small>002480.SZ</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.66</td>
+      <td class="num">65/66/-<br></td>
+      <td class="num">1.027</td>
+      <td class="num">4.5%<br>8.8%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>兆新股份</b><br><small>002256.SZ</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.78</td>
+      <td class="num">52/51/-<br></td>
+      <td class="num">1.050</td>
+      <td class="num">4.2%<br>9.1%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>芯能科技</b><br><small>603105.SH</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.70</td>
+      <td class="num">56/63/-<br></td>
+      <td class="num">1.055</td>
+      <td class="num">3.5%<br>2.5%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>京运通</b><br><small>601908.SH</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.69</td>
+      <td class="num">53/57/-<br></td>
+      <td class="num">1.040</td>
+      <td class="num">2.7%<br>3.5%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>晶科科技</b><br><small>601778.SH</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.72</td>
+      <td class="num">90/89/-<br></td>
+      <td class="num">1.174</td>
+      <td class="num">19.1%<br>33.0%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>明阳电气</b><br><small>301291.SZ</small></td>
+      <td><small>配电设备</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.68</td>
+      <td class="num">78/74/-<br></td>
+      <td class="num">1.040</td>
+      <td class="num">7.6%<br>46.3%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>国星光电</b><br><small>002449.SZ</small></td>
+      <td><small>LED</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.79</td>
+      <td class="num">53/65/-<br></td>
+      <td class="num">1.039</td>
+      <td class="num">4.8%<br>8.8%</td>
+      <td><span class="tag res">共振</span><br><small>电子</small></td>
+    </tr><tr>
+      <td><b>瑞丰光电</b><br><small>300241.SZ</small></td>
+      <td><small>LED</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.64</td>
+      <td class="num">93/85/-<br></td>
+      <td class="num">1.028</td>
+      <td class="num">8.4%<br>22.9%</td>
+      <td><span class="tag res">共振</span><br><small>电子</small></td>
+    </tr><tr>
+      <td><b>洲明科技</b><br><small>300232.SZ</small></td>
+      <td><small>LED</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.65</td>
+      <td class="num">60/71/-<br></td>
+      <td class="num">1.099</td>
+      <td class="num">4.7%<br>11.3%</td>
+      <td><span class="tag res">共振</span><br><small>电子</small></td>
+    </tr><tr>
+      <td><b>东方新能</b><br><small>002310.SZ</small></td>
+      <td><small>园林工程</small><br>🔥S</td>
+      <td class="num">60</td>
+      <td class="num">46</td>
+      <td class="num">0.77</td>
+      <td class="num">82/74/-<br></td>
+      <td class="num">1.075</td>
+      <td class="num">9.2%<br>17.7%</td>
+      <td><span class="tag res">共振</span><br><small>建筑装饰</small></td>
+    </tr><tr>
+      <td><b>坤彩科技</b><br><small>603826.SH</small></td>
+      <td><small>非金属材料Ⅲ</small><br>🔥S</td>
+      <td class="num">59</td>
+      <td class="num">43</td>
+      <td class="num">0.80</td>
+      <td class="num">81/78/-<br></td>
+      <td class="num">0.897</td>
+      <td class="num">3.7%<br>27.1%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>奥拓电子</b><br><small>002587.SZ</small></td>
+      <td><small>LED</small><br>🔥S</td>
+      <td class="num">59</td>
+      <td class="num">45</td>
+      <td class="num">0.80</td>
+      <td class="num">50/68/-<br></td>
+      <td class="num">1.067</td>
+      <td class="num">3.3%<br>4.4%</td>
+      <td><span class="tag res">共振</span><br><small>电子</small></td>
+    </tr><tr>
+      <td><b>棕榈股份</b><br><small>002431.SZ</small></td>
+      <td><small>园林工程</small><br>🔥S</td>
+      <td class="num">59</td>
+      <td class="num">45</td>
+      <td class="num">0.82</td>
+      <td class="num">40/62/-<br></td>
+      <td class="num">1.034</td>
+      <td class="num">1.5%<br>1.1%</td>
+      <td><span class="tag res">共振</span><br><small>建筑装饰</small></td>
+    </tr><tr>
+      <td><b>云图控股</b><br><small>002539.SZ</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">58</td>
+      <td class="num">38</td>
+      <td class="num">0.51</td>
+      <td class="num">85/90/-<br></td>
+      <td class="num">1.054</td>
+      <td class="num">2.4%<br>8.1%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>美丽生态</b><br><small>000010.SZ</small></td>
+      <td><small>园林工程</small><br>🔥S</td>
+      <td class="num">58</td>
+      <td class="num">43</td>
+      <td class="num">0.96</td>
+      <td class="num">78/70/-<br></td>
+      <td class="num">0.997</td>
+      <td class="num">2.7%<br>27.6%</td>
+      <td><span class="tag res">共振</span><br><small>建筑装饰</small></td>
+    </tr><tr>
+      <td><b>海力风电</b><br><small>301155.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">57</td>
+      <td class="num">38</td>
+      <td class="num">0.63</td>
+      <td class="num">45/53/-<br></td>
+      <td class="num">1.127</td>
+      <td class="num">11.4%<br>18.6%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>威力传动</b><br><small>300904.SZ</small></td>
+      <td><small>风电零部件</small><br>🔥S</td>
+      <td class="num">57</td>
+      <td class="num">38</td>
+      <td class="num">0.62</td>
+      <td class="num">45/55/-<br></td>
+      <td class="num">1.151</td>
+      <td class="num">11.3%<br>13.8%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>特发信息</b><br><small>000070.SZ</small></td>
+      <td><small>通信线缆及配套</small><br>🔥S</td>
+      <td class="num">57</td>
+      <td class="num">38</td>
+      <td class="num">0.52</td>
+      <td class="num">88/69/-<br></td>
+      <td class="num">1.049</td>
+      <td class="num">0.2%<br>19.5%</td>
+      <td><span class="tag res">共振</span><br><small>通信</small></td>
+    </tr><tr>
+      <td><b>长盈通</b><br><small>688143.SH</small></td>
+      <td><small>通信线缆及配套</small><br>🔥S</td>
+      <td class="num">57</td>
+      <td class="num">38</td>
+      <td class="num">0.51</td>
+      <td class="num">76/76/-<br></td>
+      <td class="num">1.015</td>
+      <td class="num">2.9%<br>6.3%</td>
+      <td><span class="tag res">共振</span><br><small>通信</small></td>
+    </tr><tr>
+      <td><b>联建光电</b><br><small>300269.SZ</small></td>
+      <td><small>LED</small><br>🔥S</td>
+      <td class="num">57</td>
+      <td class="num">41</td>
+      <td class="num">0.71</td>
+      <td class="num">53/63/-<br></td>
+      <td class="num">1.014</td>
+      <td class="num">2.7%<br>-4.6%</td>
+      <td><span class="tag res">共振</span><br><small>电子</small></td>
+    </tr><tr>
+      <td><b>大族激光</b><br><small>002008.SZ</small></td>
+      <td><small>激光设备</small><br>🔥S</td>
+      <td class="num">57</td>
+      <td class="num">41</td>
+      <td class="num">0.74</td>
+      <td class="num">78/81/-<br></td>
+      <td class="num">1.027</td>
+      <td class="num">-1.2%<br>43.0%</td>
+      <td><span class="tag res">共振</span><br><small>机械设备</small></td>
+    </tr><tr>
+      <td><b>华鲁恒升</b><br><small>600426.SH</small></td>
+      <td><small>氮肥</small><br>🔥S</td>
+      <td class="num">56</td>
+      <td class="num">36</td>
+      <td class="num">0.69</td>
+      <td class="num">73/88/-<br></td>
+      <td class="num">0.956</td>
+      <td class="num">1.2%<br>14.9%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>众智科技</b><br><small>301361.SZ</small></td>
+      <td><small>配电设备</small><br>🔥S</td>
+      <td class="num">55</td>
+      <td class="num">38</td>
+      <td class="num">0.42</td>
+      <td class="num">84/81/-<br></td>
+      <td class="num">1.018</td>
+      <td class="num">5.3%<br>16.4%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>三友联众</b><br><small>300932.SZ</small></td>
+      <td><small>配电设备</small><br>🔥S</td>
+      <td class="num">55</td>
+      <td class="num">38</td>
+      <td class="num">0.56</td>
+      <td class="num">74/74/-<br></td>
+      <td class="num">1.053</td>
+      <td class="num">6.9%<br>15.1%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>万润科技</b><br><small>002654.SZ</small></td>
+      <td><small>LED</small><br>🔥S</td>
+      <td class="num">55</td>
+      <td class="num">38</td>
+      <td class="num">0.63</td>
+      <td class="num">43/62/-<br></td>
+      <td class="num">1.082</td>
+      <td class="num">4.6%<br>12.3%</td>
+      <td><span class="tag res">共振</span><br><small>电子</small></td>
+    </tr><tr>
+      <td><b>小崧股份</b><br><small>002723.SZ</small></td>
+      <td><small>照明设备Ⅲ</small><br>🔥S</td>
+      <td class="num">55</td>
+      <td class="num">38</td>
+      <td class="num">0.41</td>
+      <td class="num">75/58/-<br></td>
+      <td class="num">1.014</td>
+      <td class="num">2.2%<br>11.2%</td>
+      <td><span class="tag res">共振</span><br><small>家用电器</small></td>
+    </tr><tr>
+      <td><b>节能铁汉</b><br><small>300197.SZ</small></td>
+      <td><small>园林工程</small><br>🔥S</td>
+      <td class="num">55</td>
+      <td class="num">38</td>
+      <td class="num">0.48</td>
+      <td class="num">54/55/-<br></td>
+      <td class="num">1.064</td>
+      <td class="num">1.1%<br>7.3%</td>
+      <td><span class="tag res">共振</span><br><small>建筑装饰</small></td>
+    </tr><tr>
+      <td><b>杭州园林</b><br><small>300649.SZ</small></td>
+      <td><small>园林工程</small><br>🔥S</td>
+      <td class="num">55</td>
+      <td class="num">38</td>
+      <td class="num">0.66</td>
+      <td class="num">35/63/-<br></td>
+      <td class="num">1.056</td>
+      <td class="num">1.8%<br>0.7%</td>
+      <td><span class="tag res">共振</span><br><small>建筑装饰</small></td>
+    </tr><tr>
+      <td><b>太阳能</b><br><small>000591.SZ</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">54</td>
+      <td class="num">36</td>
+      <td class="num">0.61</td>
+      <td class="num">70/82/-<br></td>
+      <td class="num">0.934</td>
+      <td class="num">0.2%<br>12.6%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>林洋能源</b><br><small>601222.SH</small></td>
+      <td><small>光伏发电</small><br>🔥S</td>
+      <td class="num">54</td>
+      <td class="num">36</td>
+      <td class="num">0.79</td>
+      <td class="num">77/80/-<br></td>
+      <td class="num">0.994</td>
+      <td class="num">3.2%<br>14.5%</td>
+      <td><span class="tag res">共振</span><br><small>公用事业</small></td>
+    </tr><tr>
+      <td><b>北京科锐</b><br><small>002350.SZ</small></td>
+      <td><small>配电设备</small><br>🔥S</td>
+      <td class="num">54</td>
+      <td class="num">36</td>
+      <td class="num">0.64</td>
+      <td class="num">99/84/-<br></td>
+      <td class="num">0.925</td>
+      <td class="num">1.9%<br>43.9%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>百利电气</b><br><small>600468.SH</small></td>
+      <td><small>配电设备</small><br>🔥S</td>
+      <td class="num">54</td>
+      <td class="num">36</td>
+      <td class="num">0.79</td>
+      <td class="num">75/74/-<br></td>
+      <td class="num">0.909</td>
+      <td class="num">1.9%<br>21.9%</td>
+      <td><span class="tag res">共振</span><br><small>电力设备</small></td>
+    </tr><tr>
+      <td><b>雷曼光电</b><br><small>300162.SZ</small></td>
+      <td><small>LED</small><br>🔥S</td>
+      <td class="num">54</td>
+      <td class="num">36</td>
+      <td class="num">0.70</td>
+      <td class="num">63/79/-<br></td>
+      <td class="num">0.961</td>
+      <td class="num">1.9%<br>14.1%</td>
+      <td><span class="tag res">共振</span><br><small>电子</small></td>
+    </tr><tr>
+      <td><b>阳光照明</b><br><small>600261.SH</small></td>
+      <td><small>照明设备Ⅲ</small><br>🔥S</td>
+      <td class="num">54</td>
+      <td class="num">36</td>
+      <td class="num">0.74</td>
+      <td class="num">88/86/-<br></td>
+      <td class="num">0.982</td>
+      <td class="num">0.5%<br>7.6%</td>
+      <td><span class="tag res">共振</span><br><small>家用电器</small></td>
+    </tr><tr>
+      <td><b>汇绿生态</b><br><small>001267.SZ</small></td>
+      <td><small>园林工程</small><br>🔥S</td>
+      <td class="num">54</td>
+      <td class="num">36</td>
+      <td class="num">0.73</td>
+      <td class="num">85/79/-<br></td>
+      <td class="num">0.858</td>
+      <td class="num">10.2%<br>72.2%</td>
+      <td><span class="tag res">共振</span><br><small>建筑装饰</small></td>
+    </tr><tr>
+      <td><b>华工科技</b><br><small>000988.SZ</small></td>
+      <td><small>激光设备</small><br>🔥S</td>
+      <td class="num">54</td>
+      <td class="num">36</td>
+      <td class="num">0.66</td>
+      <td class="num">91/80/-<br></td>
+      <td class="num">0.810</td>
+      <td class="num">3.4%<br>60.6%</td>
+      <td><span class="tag res">共振</span><br><small>机械设备</small></td>
+    </tr><tr>
+      <td><b>司尔特</b><br><small>002538.SZ</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">53</td>
+      <td class="num">31</td>
+      <td class="num">0.73</td>
+      <td class="num">62/67/-<br></td>
+      <td class="num">0.944</td>
+      <td class="num">-3.8%<br>13.7%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr><tr>
+      <td><b>浙农股份</b><br><small>002758.SZ</small></td>
+      <td><small>复合肥</small><br>🔥S</td>
+      <td class="num">53</td>
+      <td class="num">31</td>
+      <td class="num">0.76</td>
+      <td class="num">54/68/-<br></td>
+      <td class="num">0.975</td>
+      <td class="num">-1.1%<br>6.6%</td>
+      <td><span class="tag res">共振</span><br><small>基础化工</small></td>
+    </tr></tbody>
+</table>
+</div>
+
+<div class="footer">
+  申万三级板块多周期选股器 | 季度(30%)+月度(30%)+周度(40%) 综合评分<br>
+  数据来源: Tushare Pro | 仅供参考，不构成投资建议 | 🦐 小虾米
+</div>
+</body>
+</html>
